@@ -70,3 +70,9 @@ inputs/
 /CLAUDE.md
 /CLAUDE-*.md
 /.claude/
+
+# executed Kaggle notebooks / diagnostic archives downloaded next to the canonical notebooks, and sync backups (local evidence only)
+notebooks/*.zip
+notebooks/*.bak
+notebooks/0[0-9]-*.ipynb
+notebooks/*(*).ipynb
