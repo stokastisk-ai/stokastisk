@@ -3,7 +3,7 @@
 | For | Where |
 |---|---|
 | **Kaggle users** — install, use, every module | [User guide](guide/index.md) · web version: <https://stokastisk-ai.github.io/stokastisk/docs/> · [API reference](guide/api-reference.md) |
-| What is verified and how | [KAGGLE_ACCEPTANCE.md](KAGGLE_ACCEPTANCE.md) · [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) · generated [feature matrix](guide/feature-matrix.md) · raw artifacts `../evidence/kaggle/` |
+| What is verified and how | [KAGGLE_ACCEPTANCE.md](KAGGLE_ACCEPTANCE.md) · [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md) · generated [feature matrix](guide/feature-matrix.md) · [build-5 evidence recorded after publication, Gemma 3 status](BUILD5_EVIDENCE.md) · raw artifacts `../evidence/kaggle/` |
 | How the wheel is built and why dependencies are pinned | [ARCHITECTURE.md](ARCHITECTURE.md) · [DEPENDENCY_COMPATIBILITY.md](DEPENDENCY_COMPATIBILITY.md) · [../BUILD.md](../BUILD.md) |
 | Release facts (hashes, install command) | [../RELEASE.md](../RELEASE.md) · [../RELEASE.json](../RELEASE.json) · [../INSTALL.md](../INSTALL.md) · [../CHANGELOG.md](../CHANGELOG.md) · [../VERSION_POLICY.md](../VERSION_POLICY.md) |
 | Hugging Face model card (uploaded as `README.md` there) | [HUB_README.md](HUB_README.md) |

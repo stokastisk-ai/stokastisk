@@ -24,7 +24,7 @@ Stokastisk is a Python 3.13 SDK for **Kaggle's 2 × Tesla T4 GPUs** (SM75, CUDA 
 
 | Run | Result |
 |---|---|
-| Qwen2.5-0.5B-Instruct, TP=1 | completion, chat, structured JSON; also the notebook 15 acceptance suite (server, streaming, metrics, TP=2, PP=2, replicas) |
+| Qwen2.5-0.5B-Instruct, TP=1 | completion, chat, structured JSON; also the notebook 15 acceptance suite (server, streaming, metrics, TP=2/PP=1, TP=1/PP=2, replicas) |
 | Qwen2.5-3B-Instruct, TP=2 and PP=2 | completion and chat on both GPUs |
 | Qwen2.5-Coder-7B-Instruct (FP16, original checkpoint), TP=2 and PP=2 | Python code generated on both GPUs |
 | All runs | `TRITON_ATTN` confirmed; both T4s fully released after `close()` |
