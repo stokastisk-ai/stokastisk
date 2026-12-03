@@ -16,18 +16,20 @@
 ## Evidence — three separate classes
 1. **Build 3, Kaggle acceptance (notebook 15, 2026-11-13).** installer 32/32, static 79/79, engine 44/44, parallel 23/23, server 21/21, summary 15/15, run on the acceptance wheel `b31588c9b5f0d5ae103903283c7cfc25a9d7ef6c00112c3d46bb7b9ee84b023a` with Qwen2.5-0.5B-Instruct. Raw reports and the executed notebook: `evidence/kaggle/2026-11-13-notebook-15-build3-acceptance/` (the two original ZIP archives are not in the repository; their SHA256 values are in `evidence/kaggle/evidence-manifest.json`). The published build-3 wheel differs from the acceptance wheel only in `METADATA`/`RECORD` (2,580 of 2,582 members byte-identical).
 2. **Build 3, end-user notebooks 16, 18, 19 (2026-11-13/14).** The published install, then inference. Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Triton 3.6.0, two Tesla T4 (SM75). Executed notebooks with outputs: `evidence/kaggle/`.
-3. **Builds 4 and 5, CPU only.** Independent wheel audit (21 checks), member-by-member delta (build 4 against build 3, build 5 against build 4, each while the earlier build was still published), reproducible rebuild, unit and documentation-consistency tests. **Neither build was separately run on Kaggle.**
+3. **Builds 4 and 5, CPU only.** Independent wheel audit (21 checks), member-by-member delta (build 4 against build 3, build 5 against build 4, each while the earlier build was still published), reproducible rebuild, unit and documentation-consistency tests. **Neither build had been separately run on Kaggle when published** (later build-5 runs: [BUILD5_EVIDENCE.md](BUILD5_EVIDENCE.md)).
 
 ### Exact verified models (what `stokastisk.check_model()` reports)
 | Model id | Dtype | Modes run | Max `max_model_len` | Evidence |
 |---|---|---|---|---|
-| `Qwen/Qwen2.5-0.5B-Instruct` | FP16 | TP=1; TP=2, PP=2, two replicas | 2048 | notebook 15 (engine, server, parallel stages), 16, 18 |
-| `Qwen/Qwen2.5-3B-Instruct` | FP16 | TP=2, PP=2 | 2048 | notebook 18 |
-| `Qwen/Qwen2.5-Coder-7B-Instruct` (original unquantized checkpoint) | FP16 | TP=2, PP=2 | 2048 | notebook 19 |
+| `Qwen/Qwen2.5-0.5B-Instruct` | FP16 | TP=1/PP=1; TP=2/PP=1, TP=1/PP=2, two replicas | 2048 | notebook 15 (engine, server, parallel stages), 16, 18 |
+| `Qwen/Qwen2.5-3B-Instruct` | FP16 | TP=2/PP=1, TP=1/PP=2 | 2048 | notebook 18 |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` (original unquantized checkpoint) | FP16 | TP=2/PP=1, TP=1/PP=2 | 2048 | notebook 19 |
 
 Not claimed: that every `Qwen2ForCausalLM` checkpoint works (any other checkpoint is `UNKNOWN_REQUIRES_EVIDENCE`); that other 7B models fit (the Coder-7B run left about 1.34 GiB free per GPU at TP=2 and 2.42 / 1.93 GiB at PP=2); that PP=2 is faster than TP=1 (it is not, for models that fit one T4); any throughput figure from these single runs. Qwen2.5-1.5B-Instruct appears in older notes but its raw evidence is no longer part of the project, so it is not listed.
 
-Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46 of 14.56 GiB free. At the end of each TP=2 and PP=2 engine vLLM's process manager logged `force killing remaining processes count=1`; `close()` still completed and memory was recovered. The two facts are recorded separately in the evidence manifest.
+Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46 of 14.56 GiB free. At the end of each TP=2/PP=1 and TP=1/PP=2 engine vLLM's process manager logged `force killing remaining processes count=1`; `close()` still completed and memory was recovered. The two facts are recorded separately in the evidence manifest.
+
+**Evidence recorded after build 5 was published** (2026-12, build 5 on Kaggle, and the Gemma 3 status) is in [BUILD5_EVIDENCE.md](BUILD5_EVIDENCE.md). The wheel's own `check_model()` / `MODEL_EVIDENCE` cannot include it.
 
 ## Builds 4 and 5 — what changed and how they were verified
 **Build 5 (current)** = build 4 + one corrected error message. The `MissingDependencyError` text for missing server packages in `stokastisk/serving.py` told users to re-run a bundle installer that no longer exists; it now points to the pinned install command in `INSTALL.md`. Delta audit against build 4: 3 of 2,582 members differ (`serving.py`, `WHEEL`, `RECORD`); `serving.py` has an identical AST once string constants are blanked, so no code or control flow changed; all 2,517 `vllm/**` files, all 6 native binaries, `METADATA` and every dependency pin are byte-identical; a second build gave the identical SHA256. No CUDA binary was rebuilt. Archive: `evidence/release/build-5/`.

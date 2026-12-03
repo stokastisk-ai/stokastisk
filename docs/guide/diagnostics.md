@@ -53,9 +53,9 @@ An architecture being present in vLLM — or another checkpoint of it having bee
 
 | Model id | Modes run | Evidence |
 |---|---|---|
-| `Qwen/Qwen2.5-0.5B-Instruct` | TP=1, TP=2, PP=2, two replicas | notebook 15 acceptance (TP=1 engine and server; parallel stage), notebooks 16 and 18 |
-| `Qwen/Qwen2.5-3B-Instruct` | TP=2, PP=2 | notebook 18 |
-| `Qwen/Qwen2.5-Coder-7B-Instruct` | TP=2, PP=2 | notebook 19 (original unquantized checkpoint) |
+| `Qwen/Qwen2.5-0.5B-Instruct` | TP=1/PP=1, TP=2/PP=1, TP=1/PP=2, two replicas | notebook 15 acceptance (TP=1 engine and server; parallel stage), notebooks 16 and 18 |
+| `Qwen/Qwen2.5-3B-Instruct` | TP=2/PP=1, TP=1/PP=2 | notebook 18 |
+| `Qwen/Qwen2.5-Coder-7B-Instruct` | TP=2/PP=1, TP=1/PP=2 | notebook 19 (original unquantized checkpoint) |
 
 All: FP16, `max_model_len` 2048, eager execution, `TRITON_ATTN`, Kaggle 2 × T4. The full registry is `stokastisk.compat.MODEL_EVIDENCE`; the evidence behind it is in `evidence/kaggle/` in the repository.
 

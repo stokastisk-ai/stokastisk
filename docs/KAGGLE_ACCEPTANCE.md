@@ -21,7 +21,7 @@ Notebooks 18 and 19 (in `notebooks/`, outputs stripped) are the end-user pattern
 | installer | protected packages untouched; hash-pinned locks installed `--no-deps --no-index`; no new `pip check` line; feature imports; installed tree has 0 Flash files |
 | static | one inventory implementation (live vs installer), configuration/compat/serving validation, backend registry on SM7.5, Flash import guard, dependency completeness, CPU structured-output stack |
 | engine | FP16 generate/chat/complete, determinism, input validation, pinned-xgrammar structured output (valid, invalid detected, unsupported schema rejected), serialisation + timeout, `TRITON_ATTN` in config and as a compiled kernel, no Flash library, close/cleanup, direct `vllm.LLM` never selects Flash |
-| parallel | TP=2, PP=2 (experimental), ReplicaPool: real generation, both GPUs engaged, clean shutdown, memory released; topology + recommender |
+| parallel | TP=2/PP=1, TP=1/PP=2 (experimental), ReplicaPool: real generation, both GPUs engaged, clean shutdown, memory released; topology + recommender |
 | server | `vllm serve` start/ready, models, chat, streaming, HTTP errors, structured output over HTTP, metrics, startup-failure report, port check, restart, graceful shutdown |
 | summary | all stages describe the same wheel and runtime; a missing report is `NOT_RUN`; only `PASS` passes |
 
