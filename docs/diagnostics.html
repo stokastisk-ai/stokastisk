@@ -93,17 +93,17 @@
 <tbody>
 <tr>
   <td><code>Qwen/Qwen2.5-0.5B-Instruct</code></td>
-  <td>TP=1, TP=2, PP=2, two replicas</td>
+  <td>TP=1/PP=1, TP=2/PP=1, TP=1/PP=2, two replicas</td>
   <td>notebook 15 acceptance (TP=1 engine and server; parallel stage), notebooks 16 and 18</td>
 </tr>
 <tr>
   <td><code>Qwen/Qwen2.5-3B-Instruct</code></td>
-  <td>TP=2, PP=2</td>
+  <td>TP=2/PP=1, TP=1/PP=2</td>
   <td>notebook 18</td>
 </tr>
 <tr>
   <td><code>Qwen/Qwen2.5-Coder-7B-Instruct</code></td>
-  <td>TP=2, PP=2</td>
+  <td>TP=2/PP=1, TP=1/PP=2</td>
   <td>notebook 19 (original unquantized checkpoint)</td>
 </tr>
 </tbody>
