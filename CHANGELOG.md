@@ -1,5 +1,7 @@
 # Changelog
 
+**Unreleased (experimental, not published):** `candidate/` derives `0.1.0-7rc1` from the published build 5 by changing one vLLM source file so that Gemma 3 global FP32 attention fits the T4's 64 KiB shared memory (49152 bytes instead of 81920, compiled for sm_75). Not yet run on a GPU. Build 5 stays the only released build. Evidence since build 5, including notebook 03's end-to-end pass on 2026-12-03: [docs/BUILD5_EVIDENCE.md](docs/BUILD5_EVIDENCE.md).
+
 ## 2026-11-14 - build 5: one error message corrected; builds 3 and 4 withdrawn (wheel build tag 5)
 * **Defect:** the `MissingDependencyError` raised by `ServerProcess.start()` when server packages are missing told users to re-run a bundle installer (`scripts/kaggle/02_install_integrated.py`) that was retired together with build 3.
 * **Fix:** the text now says to reinstall with the SHA256-pinned command in `INSTALL.md`. String constants only in `stokastisk/serving.py` (identical AST once strings are blanked); a regression test checks the message and that no shipped SDK file names a removed script.
