@@ -1,0 +1,111 @@
+# Experimental candidate `0.1.0-7rc1`: Kaggle 2×T4 evidence, 2026-12-04
+
+**Status: experimental. Not published, not promoted, not a supported install target.** Build 5 stays the only released wheel.
+
+Source of every number here: the redacted record [`evidence/candidate-7rc1/2026-12-04-acceptance.json`](../evidence/candidate-7rc1/2026-12-04-acceptance.json),
+produced by `scripts/audit/inspect_kaggle_evidence.py` from the owner's evidence archive of attempt `20261204T180648Z-2b821454`
+(270,049 bytes, 67 files plus manifest, all verified; SHA-256 `36a2895045306d0ba510eb24167dc7326d032ff87c984155004516943c989271`).
+The raw archive and executed notebook are not published.
+
+## What ran
+
+| Item | Value |
+|---|---|
+| Platform | Kaggle, Python 3.13, 2 × Tesla T4 (compute capability 7.5, driver 580.178.04), CUDA 13.0 |
+| Packages | PyTorch 2.11.0+cu130, Triton 3.6.0, Transformers 5.20.2, NCCL 2.28.9 |
+| Wheel | `0.1.0-7rc1`, SHA-256 `b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b`, rebuilt in-session from published build 5 by `candidate/sm75_shmem_candidate.py` at `4257b99cfdd04ba9c9387a23acd693533b1d30ea` |
+| Model | `google/gemma-3-1b-it` at `dcc83ea841ab6100d6b47a070329e1ba4cf78752`, 999,885,952 parameters, BF16 checkpoint, **executed in FP32**, unquantized |
+| Engine | `TRITON_ATTN`, eager, `max_model_len` 2048, `gpu_memory_utilization` 0.65, at most 8 concurrent sequences |
+
+## Results
+
+| Check | Result |
+|---|---|
+| Nine GPU attention-kernel cases against an independent PyTorch reference, all within 65,536 bytes of shared memory | PASS |
+| NCCL all-reduce across two distinct GPUs (transport: shared memory, not peer-to-peer) | PASS |
+| TP=1/PP=1: offline, serving, benchmark, shutdown | PASS |
+| TP=2/PP=1: offline (26 layers on each rank), serving, benchmark, shutdown | PASS |
+| TP=1/PP=2: offline (layers 0–12 and 13–25), serving, benchmark, shutdown | PASS |
+| TP=2 with PP=2 | BLOCKED: needs 4 GPUs (the SDK also refuses TP×PP above 2) |
+| FP16 request | BLOCKED: vLLM refuses `float16` for `gemma3_text` ("Numerical instability") |
+| Enigma/Firebase: registration, runtime scope, heartbeats, telemetry acknowledgement, connector shutdown | PASS |
+| Enigma Playground, TP=2 and PP=2: two verified browser jobs each | PASS |
+| Enigma Playground, TP=1 | NOT_TESTED (no prompt was submitted) |
+| Separate live health check | NOT_TESTED |
+| Engine exit code 0; process group, port and GPU memory released | PASS |
+| Qwen2.5 end-to-end regression on the candidate | NOT_TESTED |
+| Structured output, streaming API features beyond the Playground and benchmark on the candidate | NOT_TESTED |
+
+`pip check` reported the same eight Kaggle-image conflicts before and after installation: none was introduced, and the Kaggle
+environment is **not** conflict-free. Installing build 5 downgraded `pydantic-settings` 2.16.3 → 2.16.2 (the wheel pins it; 2.16.3 is a
+security release), which was acknowledged for this disposable session only.
+
+## Shared memory, compiled and launched on the T4
+
+| Kernel case (FP32 unless said) | tile | shared bytes |
+|---|---:|---:|
+| Gemma 3 global prefill, head 256 (the patched path; build 5 needs 81,920) | 16 | 49,152 |
+| Gemma 3 global decode | 16 | 49,152 |
+| Gemma 3 sliding-window prefill (unchanged) | 32 | 51,200 |
+| Gemma 3 sliding-window decode (unchanged) | 16 | 33,792 |
+| Window 1024, head 256, decode | 32 | 51,200 |
+| Head 256, FP16 prefill | 32 | 49,152 |
+| Head 128, FP32 prefill | 32 | 40,960 |
+| Head 64, FP32 prefill / decode (Qwen2.5-0.5B shape) | 32 / 16 | 20,480 / 12,288 |
+
+Maximum absolute error against the reference: below 2×10⁻⁶ for FP32 cases (tolerance 2×10⁻⁴) and about 1.1×10⁻³ for the FP16 case
+(tolerance 8×10⁻³). The patch changes one Python source file and applies only when all of these hold: CUDA capability exactly 7.5,
+4-byte elements, no KV quantization, padded head size 256, no sliding window. No native binary was rebuilt.
+
+## Benchmark
+
+| Metric | TP=1/PP=1 | TP=2/PP=1 | TP=1/PP=2 |
+|---|---:|---:|---:|
+| Cold start, s (one sample) | 48.0 | 68.0 | 62.0 |
+| TTFT p50, ms | 78.2 | 78.8 | 66.0 |
+| End-to-end p50, ms | 2105.5 | 3699.8 | 1950.4 |
+| Server inter-token latency, mean ms | 37.26 | 66.28 | 34.48 |
+| Output tokens/s per request, p50 | 27.0 | 15.0 | 29.4 |
+| 4 concurrent requests, aggregate output tokens/s | 90.4 | 50.4 | 95.6 |
+| Aggregate tokens/s per GPU used | 90.4 | 25.2 | 47.8 |
+| Weights loaded per GPU, GiB (vLLM log) | 3.86 | 2.01 | 2.52 |
+| KV-cache memory available, GiB (vLLM log) | 5.35 | 7.30 | 6.72 |
+| Peak GPU memory used, MiB | 9771 | 9885 / 9885 | 9803 / 9865 |
+
+### Definition
+
+Four fixed prompts, two rounds sent one at a time (8 measured requests) after 2 warm-up requests, `max_tokens` 64, temperature 0
+(mean 56 completion tokens in every mode), then **one** wave of 4 concurrent requests. Percentiles use linear interpolation and were
+recomputed from the raw per-request rows. The same model revision, dtype, backend and engine limits were used in all modes, in one
+session, in the order TP=1, TP=2, PP=2.
+
+### Limitations
+
+One session, one pair of GPUs, eight sequential requests and a single concurrent wave: no confidence intervals, no statistical
+comparison. Prompts are about 20 tokens and outputs at most 64. Cold start is a single measurement and later modes may benefit from a
+warm file cache. Long contexts, larger batches, FP16 and other models were not measured. **None of this generalises to other models.**
+
+### Reading the numbers
+
+Measured facts:
+
+* PP=2 had the highest sequential and concurrent throughput in this run, by about 9 % and 6 % over TP=1.
+* TP=1 delivered about twice PP=2's aggregate throughput per GPU used; the second GPU stayed at 0 MiB used.
+* TP=2 was the slowest: about 1.8× TP=1's inter-token latency.
+* NCCL used the shared-memory transport (`SHM/direct`), so inter-GPU traffic crossed host memory over PCIe.
+* The driver reported software power capping at times on the TP=1 GPU and on one PP=2 GPU, not during TP=2.
+
+Hypotheses, not isolated by any experiment here:
+
+* TP=2 exchanges data between ranks in every one of the 26 layers. With a 1B model the compute saved by halving each layer is probably
+  smaller than that communication cost over the host path.
+* PP=2 exchanges data only at the stage boundary and token return. Its small advantage may come from splitting heat and power between
+  two boards, or from differences in vLLM's multi-process executor and scheduling; a single request cannot run both stages on the same
+  token at once, so no general speed-up should be expected.
+
+### Memory
+
+Peak memory is close to the configured limit (0.65 × 15,360 MiB ≈ 9,984 MiB) in every mode because vLLM reserves the KV cache up front.
+It is **not** the size of the model: the weights take 3.86 GiB on one GPU in FP32. The checkpoint stores BF16; FP32 represents every BF16
+value exactly at twice the size. That says nothing about FP16, which has a narrower exponent range and which this engine refuses for
+Gemma 3. TP=2 with PP=2 needs 2 × 2 = 4 GPUs.

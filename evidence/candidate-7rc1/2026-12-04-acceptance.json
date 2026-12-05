@@ -1,0 +1,976 @@
+{
+ "schema": 1,
+ "attempt": "20261204T180648Z-2b821454",
+ "notebook_id": "06_enigma_stokastisk_fresh_dual_t4",
+ "archive": {
+  "sha256": "36a2895045306d0ba510eb24167dc7326d032ff87c984155004516943c989271",
+  "size": 270049,
+  "members": 68,
+  "manifest_listed": 67,
+  "manifest_ok": true,
+  "secret_pattern_counts": {}
+ },
+ "matrix": {
+  "firebase_readiness": "PASS",
+  "wheel_build5": "PASS",
+  "sdk_artifact": {
+   "artifact": "candidate-7rc1",
+   "build": "7rc1",
+   "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+   "content_digest": "4c0b43ded64d83406b0ad3adba1ffb7179bac8cd6eb089dcfb40cc023e47973e",
+   "patch_sha256": "b0dba9779077743376f47614806ae07cf48a4bda40a7bf48c95f2ea0d917c76c",
+   "base_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+   "installed": "PASS"
+  },
+  "gemma_access": "PASS",
+  "static_compatibility": "PASS",
+  "gpu_kernel_check": "PASS",
+  "fp16_request": "BLOCKED_MODEL_COMPATIBILITY",
+  "nccl_preflight": "PASS",
+  "TP1": {
+   "offline_distributed": "PASS",
+   "serving": "PASS",
+   "benchmark": "PASS",
+   "shutdown": "PASS",
+   "overall": "PASS"
+  },
+  "TP2": {
+   "offline_distributed": "PASS",
+   "serving": "PASS",
+   "benchmark": "PASS",
+   "shutdown": "PASS",
+   "overall": "PASS"
+  },
+  "PP2": {
+   "offline_distributed": "PASS",
+   "serving": "PASS",
+   "benchmark": "PASS",
+   "shutdown": "PASS",
+   "overall": "PASS"
+  },
+  "TP2_PP2": "BLOCKED_INSUFFICIENT_GPUS",
+  "live": {
+   "mode": "PP2",
+   "playground": "PLAYGROUND_PASS",
+   "registration": "PASS",
+   "heartbeat": "PASS",
+   "telemetry": "PASS",
+   "connector_shutdown": "PASS",
+   "server_shutdown": "PASS"
+  },
+  "live_by_mode": {
+   "TP1": {
+    "status": "NOT_TESTED",
+    "playground": "PLAYGROUND_NOT_TESTED",
+    "stages": {
+     "live_registration": "PASS",
+     "live_scope": "PASS",
+     "live_heartbeat": "PASS",
+     "live_telemetry": "PASS",
+     "live_health": "NOT_TESTED",
+     "connector_health": "CONNECTOR_HEALTHY",
+     "connector_shutdown": "PASS",
+     "playground": "PLAYGROUND_NOT_TESTED",
+     "live-TP1.local_inference": "PASS",
+     "live-TP1.shutdown": "PASS"
+    }
+   },
+   "TP2": {
+    "status": "PASS",
+    "playground": "PLAYGROUND_PASS",
+    "stages": {
+     "live_registration": "PASS",
+     "live_scope": "PASS",
+     "live_heartbeat": "PASS",
+     "live_telemetry": "PASS",
+     "live_health": "NOT_TESTED",
+     "connector_health": "CONNECTOR_HEALTHY",
+     "connector_shutdown": "PASS",
+     "playground": "PLAYGROUND_PASS",
+     "live-TP2.local_inference": "PASS",
+     "live-TP2.shutdown": "PASS"
+    }
+   },
+   "PP2": {
+    "status": "PASS",
+    "playground": "PLAYGROUND_PASS",
+    "stages": {
+     "live_registration": "PASS",
+     "live_scope": "PASS",
+     "live_heartbeat": "PASS",
+     "live_telemetry": "PASS",
+     "live_health": "NOT_TESTED",
+     "connector_health": "CONNECTOR_HEALTHY",
+     "connector_shutdown": "PASS",
+     "playground": "PLAYGROUND_PASS",
+     "live-PP2.local_inference": "PASS",
+     "live-PP2.shutdown": "PASS"
+    }
+   }
+  }
+ },
+ "provenance": {
+  "connector_revision": "1b719706ed29239fb97c0d15e10e29eb527a3726",
+  "base_wheel_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+  "sdk": {
+   "artifact": "candidate-7rc1",
+   "build": "7rc1",
+   "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+   "content_digest": "4c0b43ded64d83406b0ad3adba1ffb7179bac8cd6eb089dcfb40cc023e47973e",
+   "patch_sha256": "b0dba9779077743376f47614806ae07cf48a4bda40a7bf48c95f2ea0d917c76c",
+   "base_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+  },
+  "stokastisk_candidate_revision": "4257b99cfdd04ba9c9387a23acd693533b1d30ea",
+  "model": {
+   "model_id": "google/gemma-3-1b-it",
+   "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+   "architecture": "Gemma3ForCausalLM",
+   "model_type": "gemma3_text",
+   "source_dtype": "BF16",
+   "source_parameters": 999885952,
+   "quantization": null
+  },
+  "runtime_dtype": "float32"
+ },
+ "topology": [
+  {
+   "index": 0,
+   "name": "Tesla T4",
+   "compute_capability": "7.5",
+   "driver": "580.178.04",
+   "memory": "15360 MiB"
+  },
+  {
+   "index": 1,
+   "name": "Tesla T4",
+   "compute_capability": "7.5",
+   "driver": "580.178.04",
+   "memory": "15360 MiB"
+  }
+ ],
+ "kernel_check": {
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "patched": true,
+  "evidence": "executed on this GPU",
+  "device": {
+   "name": "Tesla T4",
+   "capability": "7.5",
+   "shared_memory_limit": 65536
+  },
+  "cases": [
+   {
+    "case": "gemma3-1b local prefill fp32",
+    "head_size": 256,
+    "query_heads": 4,
+    "kv_heads": 1,
+    "window_size": 511,
+    "dtype": "float32",
+    "path": "prefill-2d",
+    "finite": true,
+    "max_abs_error": 7.152557373046875e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 32,
+      "block_m": 16,
+      "shared_bytes": 51200
+     }
+    ]
+   },
+   {
+    "case": "gemma3-1b local decode fp32",
+    "head_size": 256,
+    "query_heads": 4,
+    "kv_heads": 1,
+    "window_size": 511,
+    "dtype": "float32",
+    "path": "decode-3d",
+    "finite": true,
+    "max_abs_error": 7.003545761108398e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 16,
+      "block_m": 16,
+      "shared_bytes": 33792
+     },
+     {
+      "kernel": "reduce_segments",
+      "tile_size": 16,
+      "block_m": null,
+      "shared_bytes": 2048
+     }
+    ]
+   },
+   {
+    "case": "gemma3-1b global prefill fp32",
+    "head_size": 256,
+    "query_heads": 4,
+    "kv_heads": 1,
+    "window_size": -1,
+    "dtype": "float32",
+    "path": "prefill-2d",
+    "finite": true,
+    "max_abs_error": 8.344650268554688e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 16,
+      "block_m": 16,
+      "shared_bytes": 49152
+     }
+    ]
+   },
+   {
+    "case": "gemma3-1b global decode fp32",
+    "head_size": 256,
+    "query_heads": 4,
+    "kv_heads": 1,
+    "window_size": -1,
+    "dtype": "float32",
+    "path": "decode-3d",
+    "finite": true,
+    "max_abs_error": 7.003545761108398e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 16,
+      "block_m": 16,
+      "shared_bytes": 49152
+     },
+     {
+      "kernel": "reduce_segments",
+      "tile_size": 16,
+      "block_m": null,
+      "shared_bytes": 2048
+     }
+    ]
+   },
+   {
+    "case": "window-1024 head256 decode fp32",
+    "head_size": 256,
+    "query_heads": 8,
+    "kv_heads": 4,
+    "window_size": 1023,
+    "dtype": "float32",
+    "path": "decode-3d",
+    "finite": true,
+    "max_abs_error": 1.1920928955078125e-06,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 32,
+      "block_m": 16,
+      "shared_bytes": 51200
+     },
+     {
+      "kernel": "reduce_segments",
+      "tile_size": 32,
+      "block_m": null,
+      "shared_bytes": 2048
+     }
+    ]
+   },
+   {
+    "case": "head256 prefill fp16",
+    "head_size": 256,
+    "query_heads": 4,
+    "kv_heads": 1,
+    "window_size": 511,
+    "dtype": "float16",
+    "path": "prefill-2d",
+    "finite": true,
+    "max_abs_error": 0.0010628700256347656,
+    "tolerance": 0.008,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 32,
+      "block_m": 16,
+      "shared_bytes": 49152
+     }
+    ]
+   },
+   {
+    "case": "head128 gqa prefill fp32",
+    "head_size": 128,
+    "query_heads": 8,
+    "kv_heads": 2,
+    "window_size": -1,
+    "dtype": "float32",
+    "path": "prefill-2d",
+    "finite": true,
+    "max_abs_error": 7.152557373046875e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 32,
+      "block_m": 16,
+      "shared_bytes": 40960
+     }
+    ]
+   },
+   {
+    "case": "head64 gqa prefill fp32 (Qwen2.5-0.5B shape)",
+    "head_size": 64,
+    "query_heads": 14,
+    "kv_heads": 2,
+    "window_size": -1,
+    "dtype": "float32",
+    "path": "prefill-2d",
+    "finite": true,
+    "max_abs_error": 5.960464477539062e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 32,
+      "block_m": 16,
+      "shared_bytes": 20480
+     }
+    ]
+   },
+   {
+    "case": "head64 gqa decode fp32 (Qwen2.5-0.5B shape)",
+    "head_size": 64,
+    "query_heads": 14,
+    "kv_heads": 2,
+    "window_size": -1,
+    "dtype": "float32",
+    "path": "decode-3d",
+    "finite": true,
+    "max_abs_error": 4.76837158203125e-07,
+    "tolerance": 0.0002,
+    "status": "PASS",
+    "kernels": [
+     {
+      "kernel": "unified_attention",
+      "tile_size": 16,
+      "block_m": 16,
+      "shared_bytes": 12288
+     },
+     {
+      "kernel": "reduce_segments",
+      "tile_size": 16,
+      "block_m": null,
+      "shared_bytes": 1024
+     }
+    ]
+   }
+  ]
+ },
+ "nccl": {
+  "ok": true,
+  "world_size": 2,
+  "distinct_gpus": 2,
+  "versions": [
+   "2.28.9"
+  ],
+  "all_sums_ok": true
+ },
+ "pip_check": {
+  "conflicts_before": 8,
+  "conflicts_after": 8,
+  "introduced": [],
+  "reported_introduced_matches": true
+ },
+ "modes": {
+  "TP1": {
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 1,
+   "world_size": 1,
+   "effective": {
+    "tp": 1,
+    "pp": 1,
+    "world_size": 1,
+    "executor": "uni",
+    "dtype": "float32",
+    "quantization": null,
+    "attention_backend": "TRITON_ATTN"
+   },
+   "ranks": [
+    {
+     "rank": 0,
+     "tp_rank": 0,
+     "pp_rank": 0,
+     "local_device": 0,
+     "gpu_name": "Tesla T4",
+     "layers": 26,
+     "first_layer": 0,
+     "last_layer": 25,
+     "parameter_gib": 3.725
+    }
+   ],
+   "distinct_gpus": 1,
+   "server_worker_proof": {
+    "workers": 1,
+    "problems": [],
+    "nccl_communicators": 0
+   },
+   "cold_start_s": 48.0,
+   "server_log_memory": {
+    "model_loading_gib": [
+     3.86
+    ],
+    "model_loading_s": [
+     3.067055
+    ],
+    "available_kv_cache_gib": [
+     5.35
+    ],
+    "kv_cache_tokens": [
+     99491.0
+    ]
+   },
+   "benchmark": {
+    "config": {
+     "prompts": [
+      "Explain in two sentences what tensor parallelism is.",
+      "List three differences between a CPU and a GPU.",
+      "Write a short paragraph about why inference latency matters.",
+      "What is a key-value cache in a transformer? Answer briefly."
+     ],
+     "max_tokens": 64,
+     "temperature": 0.0,
+     "warmup_requests": 2,
+     "rounds": 2,
+     "concurrency": 4
+    },
+    "sequential": {
+     "ttft_s": {
+      "n": 8,
+      "mean": 0.07874657450001621,
+      "p50": 0.0782498279999686,
+      "p95": 0.08298901660006663
+     },
+     "e2e_s": {
+      "n": 8,
+      "mean": 2.114078237875006,
+      "p50": 2.10549736050001,
+      "p95": 2.431288661250028
+     },
+     "inter_chunk_s": {
+      "n": 8,
+      "mean": 0.03704688908687004,
+      "p50": 0.037026570313146115,
+      "p95": 0.03796036267608715
+     },
+     "output_tokens_per_s": {
+      "n": 8,
+      "mean": 27.0056985213861,
+      "p50": 27.0089840714105,
+      "p95": 27.687050203715106
+     },
+     "completion_tokens": {
+      "n": 8,
+      "mean": 56.0,
+      "p50": 56.0,
+      "p95": 64.0
+     },
+     "chunks": {
+      "n": 8,
+      "mean": 55.5,
+      "p50": 55.5,
+      "p95": 64.0
+     }
+    },
+    "concurrent": {
+     "wall_s": 2.479119712999932,
+     "completion_tokens": 224,
+     "aggregate_output_tokens_per_s": 90.35465242981034
+    },
+    "server_itl_mean_s": 0.03726099392467549,
+    "recomputed": {
+     "requests_used": 8,
+     "statistics": {
+      "ttft_s": {
+       "n": 8,
+       "mean": 0.07874657450001621,
+       "p50": 0.0782498279999686,
+       "p95": 0.08298901660006663
+      },
+      "e2e_s": {
+       "n": 8,
+       "mean": 2.114078237875006,
+       "p50": 2.10549736050001,
+       "p95": 2.431288661250028
+      },
+      "inter_chunk_s": {
+       "n": 8,
+       "mean": 0.03704688908687004,
+       "p50": 0.037026570313146115,
+       "p95": 0.03796036267608715
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "mean": 27.0056985213861,
+       "p50": 27.0089840714105,
+       "p95": 27.687050203715106
+      },
+      "completion_tokens": {
+       "n": 8,
+       "mean": 56.0,
+       "p50": 56.0,
+       "p95": 64.0
+      },
+      "concurrent_tokens_per_s": 90.35465242981034
+     },
+     "mismatches": []
+    }
+   },
+   "gpu_samples": [
+    {
+     "samples": 22,
+     "mem_used_mib_peak": 9771.0,
+     "mem_used_mib_steady": 9771.0,
+     "util_pct_mean": 45.22727272727273,
+     "util_pct_max": 53.0,
+     "temp_c_max": 65.0,
+     "power_w_mean": 58.054545454545455,
+     "sm_clock_mhz_p50": 1590.0,
+     "throttle_reasons": [
+      "0x0000000000000000",
+      "0x0000000000000004"
+     ],
+     "pcie_link_gen_max": 3.0,
+     "pcie_link_width": 16.0,
+     "index": 0
+    },
+    {
+     "samples": 22,
+     "mem_used_mib_peak": 0.0,
+     "mem_used_mib_steady": 0.0,
+     "util_pct_mean": 0.0,
+     "util_pct_max": 0.0,
+     "temp_c_max": 45.0,
+     "power_w_mean": 13.91590909090909,
+     "sm_clock_mhz_p50": 300.0,
+     "throttle_reasons": [
+      "0x0000000000000001"
+     ],
+     "pcie_link_gen_max": 1.0,
+     "pcie_link_width": 16.0,
+     "index": 1
+    }
+   ]
+  },
+  "TP2": {
+   "tensor_parallel_size": 2,
+   "pipeline_parallel_size": 1,
+   "world_size": 2,
+   "effective": {
+    "tp": 2,
+    "pp": 1,
+    "world_size": 2,
+    "executor": "mp",
+    "dtype": "float32",
+    "quantization": null,
+    "attention_backend": "TRITON_ATTN"
+   },
+   "ranks": [
+    {
+     "rank": 0,
+     "tp_rank": 0,
+     "pp_rank": 0,
+     "local_device": 0,
+     "gpu_name": "Tesla T4",
+     "layers": 26,
+     "first_layer": 0,
+     "last_layer": 25,
+     "parameter_gib": 1.891
+    },
+    {
+     "rank": 1,
+     "tp_rank": 1,
+     "pp_rank": 0,
+     "local_device": 1,
+     "gpu_name": "Tesla T4",
+     "layers": 26,
+     "first_layer": 0,
+     "last_layer": 25,
+     "parameter_gib": 1.891
+    }
+   ],
+   "distinct_gpus": 2,
+   "server_worker_proof": {
+    "workers": 2,
+    "problems": [],
+    "nccl_communicators": 1
+   },
+   "cold_start_s": 68.0,
+   "server_log_memory": {
+    "model_loading_gib": [
+     2.01,
+     2.01
+    ],
+    "model_loading_s": [
+     2.769984,
+     2.807568
+    ],
+    "available_kv_cache_gib": [
+     7.3
+    ],
+    "kv_cache_tokens": [
+     135774.0
+    ]
+   },
+   "benchmark": {
+    "config": {
+     "prompts": [
+      "Explain in two sentences what tensor parallelism is.",
+      "List three differences between a CPU and a GPU.",
+      "Write a short paragraph about why inference latency matters.",
+      "What is a key-value cache in a transformer? Answer briefly."
+     ],
+     "max_tokens": 64,
+     "temperature": 0.0,
+     "warmup_requests": 2,
+     "rounds": 2,
+     "concurrency": 4
+    },
+    "sequential": {
+     "ttft_s": {
+      "n": 8,
+      "mean": 0.09572092712497238,
+      "p50": 0.07880416099999366,
+      "p95": 0.1364058040999737
+     },
+     "e2e_s": {
+      "n": 8,
+      "mean": 3.724944571624974,
+      "p50": 3.699820860499983,
+      "p95": 4.333910558699978
+     },
+     "inter_chunk_s": {
+      "n": 8,
+      "mean": 0.06600102348947567,
+      "p50": 0.06666024362525869,
+      "p95": 0.06733232161739112
+     },
+     "output_tokens_per_s": {
+      "n": 8,
+      "mean": 15.152154429757953,
+      "p50": 15.000158129484312,
+      "p95": 15.644393155781668
+     },
+     "completion_tokens": {
+      "n": 8,
+      "mean": 56.0,
+      "p50": 56.0,
+      "p95": 64.0
+     },
+     "chunks": {
+      "n": 8,
+      "mean": 55.5,
+      "p50": 55.5,
+      "p95": 64.0
+     }
+    },
+    "concurrent": {
+     "wall_s": 4.443814859999975,
+     "completion_tokens": 224,
+     "aggregate_output_tokens_per_s": 50.407140499098396
+    },
+    "server_itl_mean_s": 0.06628250991038943,
+    "recomputed": {
+     "requests_used": 8,
+     "statistics": {
+      "ttft_s": {
+       "n": 8,
+       "mean": 0.09572092712497238,
+       "p50": 0.07880416099999366,
+       "p95": 0.1364058040999737
+      },
+      "e2e_s": {
+       "n": 8,
+       "mean": 3.724944571624974,
+       "p50": 3.699820860499983,
+       "p95": 4.333910558699978
+      },
+      "inter_chunk_s": {
+       "n": 8,
+       "mean": 0.06600102348947567,
+       "p50": 0.06666024362525869,
+       "p95": 0.06733232161739112
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "mean": 15.152154429757953,
+       "p50": 15.000158129484312,
+       "p95": 15.644393155781668
+      },
+      "completion_tokens": {
+       "n": 8,
+       "mean": 56.0,
+       "p50": 56.0,
+       "p95": 64.0
+      },
+      "concurrent_tokens_per_s": 50.407140499098396
+     },
+     "mismatches": []
+    }
+   },
+   "gpu_samples": [
+    {
+     "samples": 38,
+     "mem_used_mib_peak": 9885.0,
+     "mem_used_mib_steady": 9885.0,
+     "util_pct_mean": 49.78947368421053,
+     "util_pct_max": 100.0,
+     "temp_c_max": 66.0,
+     "power_w_mean": 41.3721052631579,
+     "sm_clock_mhz_p50": 1590.0,
+     "throttle_reasons": [
+      "0x0000000000000000"
+     ],
+     "pcie_link_gen_max": 3.0,
+     "pcie_link_width": 16.0,
+     "index": 0
+    },
+    {
+     "samples": 38,
+     "mem_used_mib_peak": 9885.0,
+     "mem_used_mib_steady": 9885.0,
+     "util_pct_mean": 65.73684210526316,
+     "util_pct_max": 100.0,
+     "temp_c_max": 65.0,
+     "power_w_mean": 45.477105263157895,
+     "sm_clock_mhz_p50": 1590.0,
+     "throttle_reasons": [
+      "0x0000000000000000"
+     ],
+     "pcie_link_gen_max": 3.0,
+     "pcie_link_width": 16.0,
+     "index": 1
+    }
+   ]
+  },
+  "PP2": {
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 2,
+   "world_size": 2,
+   "effective": {
+    "tp": 1,
+    "pp": 2,
+    "world_size": 2,
+    "executor": "mp",
+    "dtype": "float32",
+    "quantization": null,
+    "attention_backend": "TRITON_ATTN"
+   },
+   "ranks": [
+    {
+     "rank": 0,
+     "tp_rank": 0,
+     "pp_rank": 0,
+     "local_device": 0,
+     "gpu_name": "Tesla T4",
+     "layers": 13,
+     "first_layer": 0,
+     "last_layer": 12,
+     "parameter_gib": 2.425
+    },
+    {
+     "rank": 1,
+     "tp_rank": 0,
+     "pp_rank": 1,
+     "local_device": 1,
+     "gpu_name": "Tesla T4",
+     "layers": 13,
+     "first_layer": 13,
+     "last_layer": 25,
+     "parameter_gib": 2.425
+    }
+   ],
+   "distinct_gpus": 2,
+   "server_worker_proof": {
+    "workers": 2,
+    "problems": [],
+    "nccl_communicators": 3
+   },
+   "cold_start_s": 62.0,
+   "server_log_memory": {
+    "model_loading_gib": [
+     2.52,
+     2.52
+    ],
+    "model_loading_s": [
+     3.319173,
+     3.344924
+    ],
+    "available_kv_cache_gib": [
+     6.72
+    ],
+    "kv_cache_tokens": [
+     250078.0
+    ]
+   },
+   "benchmark": {
+    "config": {
+     "prompts": [
+      "Explain in two sentences what tensor parallelism is.",
+      "List three differences between a CPU and a GPU.",
+      "Write a short paragraph about why inference latency matters.",
+      "What is a key-value cache in a transformer? Answer briefly."
+     ],
+     "max_tokens": 64,
+     "temperature": 0.0,
+     "warmup_requests": 2,
+     "rounds": 2,
+     "concurrency": 4
+    },
+    "sequential": {
+     "ttft_s": {
+      "n": 8,
+      "mean": 0.07231205974999,
+      "p50": 0.06601101400002563,
+      "p95": 0.08905364154998666
+     },
+     "e2e_s": {
+      "n": 8,
+      "mean": 1.9472653346249729,
+      "p50": 1.950362511499975,
+      "p95": 2.245184632199988
+     },
+     "inter_chunk_s": {
+      "n": 8,
+      "mean": 0.03407793993944081,
+      "p50": 0.03399646451362946,
+      "p95": 0.03448922035869645
+     },
+     "output_tokens_per_s": {
+      "n": 8,
+      "mean": 29.322189084775562,
+      "p50": 29.38880841474834,
+      "p95": 29.603508040083756
+     },
+     "completion_tokens": {
+      "n": 8,
+      "mean": 56.0,
+      "p50": 56.0,
+      "p95": 64.0
+     },
+     "chunks": {
+      "n": 8,
+      "mean": 55.5,
+      "p50": 55.5,
+      "p95": 64.0
+     }
+    },
+    "concurrent": {
+     "wall_s": 2.343862868999963,
+     "completion_tokens": 224,
+     "aggregate_output_tokens_per_s": 95.5687309879064
+    },
+    "server_itl_mean_s": 0.03447890172077937,
+    "recomputed": {
+     "requests_used": 8,
+     "statistics": {
+      "ttft_s": {
+       "n": 8,
+       "mean": 0.07231205974999,
+       "p50": 0.06601101400002563,
+       "p95": 0.08905364154998666
+      },
+      "e2e_s": {
+       "n": 8,
+       "mean": 1.9472653346249729,
+       "p50": 1.950362511499975,
+       "p95": 2.245184632199988
+      },
+      "inter_chunk_s": {
+       "n": 8,
+       "mean": 0.03407793993944081,
+       "p50": 0.03399646451362946,
+       "p95": 0.03448922035869645
+      },
+      "output_tokens_per_s": {
+       "n": 8,
+       "mean": 29.322189084775562,
+       "p50": 29.38880841474834,
+       "p95": 29.603508040083756
+      },
+      "completion_tokens": {
+       "n": 8,
+       "mean": 56.0,
+       "p50": 56.0,
+       "p95": 64.0
+      },
+      "concurrent_tokens_per_s": 95.5687309879064
+     },
+     "mismatches": []
+    }
+   },
+   "gpu_samples": [
+    {
+     "samples": 21,
+     "mem_used_mib_peak": 9803.0,
+     "mem_used_mib_steady": 9803.0,
+     "util_pct_mean": 94.38095238095238,
+     "util_pct_max": 100.0,
+     "temp_c_max": 69.0,
+     "power_w_mean": 49.50190476190476,
+     "sm_clock_mhz_p50": 1590.0,
+     "throttle_reasons": [
+      "0x0000000000000000"
+     ],
+     "pcie_link_gen_max": 3.0,
+     "pcie_link_width": 16.0,
+     "index": 0
+    },
+    {
+     "samples": 21,
+     "mem_used_mib_peak": 9865.0,
+     "mem_used_mib_steady": 9865.0,
+     "util_pct_mean": 47.42857142857143,
+     "util_pct_max": 55.0,
+     "temp_c_max": 70.0,
+     "power_w_mean": 55.83428571428571,
+     "sm_clock_mhz_p50": 1590.0,
+     "throttle_reasons": [
+      "0x0000000000000000",
+      "0x0000000000000004"
+     ],
+     "pcie_link_gen_max": 3.0,
+     "pcie_link_width": 16.0,
+     "index": 1
+    }
+   ]
+  }
+ },
+ "playground": {
+  "TP1": {
+   "jobs": 0,
+   "verified_jobs": 0,
+   "distinct_job_ids": 0,
+   "verdict": "PLAYGROUND_NOT_TESTED"
+  },
+  "TP2": {
+   "jobs": 2,
+   "verified_jobs": 2,
+   "distinct_job_ids": 2,
+   "verdict": "PLAYGROUND_PASS"
+  },
+  "PP2": {
+   "jobs": 2,
+   "verified_jobs": 2,
+   "distinct_job_ids": 2,
+   "verdict": "PLAYGROUND_PASS"
+  }
+ }
+}

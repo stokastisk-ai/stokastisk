@@ -1,6 +1,8 @@
 # Experimental candidate `0.1.0-7rc1`: SM75 FP32 head-256 attention
 
-**Status: not published, not supported, not yet run on a GPU.** Build 5 stays the only released artifact and is never modified.
+**Status: experimental; not published, not supported.** First run on 2×T4 on 2026-12-04: kernel check and Gemma 3 1B IT in TP=1, TP=2 and
+PP=2 passed in FP32 ([evidence](../docs/CANDIDATE_7RC1_EVIDENCE.md)); Qwen regression is still open
+([checklist](../docs/RELEASE_ACCEPTANCE_CHECKLIST.md)). Build 5 stays the only released artifact and is never modified.
 
 ## Failure it addresses
 
@@ -9,7 +11,7 @@ On a Tesla T4 (SM75), build 5 cannot start `google/gemma-3-1b-it` in float32:
 (Kaggle attempt `20261203T154047Z-0cab08cc`: TP=1/PP=1, TP=1/PP=2 and TP=2/PP=1 serving). Same failure class:
 [vllm-project/vllm#36802](https://github.com/vllm-project/vllm/issues/36802); a contributor there proposed a 16-token tile.
 
-## Measured with Triton 3.6.0 compiling for sm_75 (no GPU; compile evidence only)
+## Measured with Triton 3.6.0 compiling for sm_75 (compile evidence; the T4 run confirmed 49152)
 
 | Kernel shape (FP32 unless said) | build 5 | candidate |
 |---|---|---|
@@ -39,7 +41,7 @@ The builder is standard library only. It accepts only the exact published build 
 is Python source that Triton compiles at run time, so the ABI and every binary and dependency pin are build 5's. Build tag 6 belonged to a
 discarded, never-published candidate and is not reused.
 
-## Promotion criteria (all on real hardware)
+## Promotion criteria (all on real hardware; Qwen regression still open)
 
 T4 attention check PASS with compiler-reported shared memory at or below 65536; Gemma 3 1B TP=1 generation; TP=2 and PP=2 proofs for any
 claim about those modes; Qwen regression on the candidate. Promotion is an owner decision.
