@@ -20,7 +20,7 @@ layout was never run and the SDK refuses it on the supported target (world size 
 | Gemma 3 1B IT original checkpoint: gated download, 8 files verified; two-rank NCCL all-reduce on 2×T4 | 5 | notebook 04, 2026-12-03 (attempt `20261203T154047Z-0cab08cc`, with cells edited by the owner) | verified |
 | Gemma 3 1B IT, FP16 on the build-5 engine | 5 | same attempt | **refused** by the engine ("does not support float16 ... Numerical instability") |
 | Gemma 3 1B IT, float32: TP=1/PP=1 and TP=1/PP=2 offline, TP=2/PP=1 serving | 5 | same attempt | **failed**: `OutOfResources: shared memory, Required: 81920, Hardware limit: 65536`. TP=2/PP=1 offline proof was not run (no TP=1 reference) |
-| Gemma 3 1B IT on the experimental candidate `7rc1` | 7rc1 (unpublished) | compile for sm_75 and CPU interpreter only | **not run on any GPU** ([candidate/README.md](../candidate/README.md)) |
+| Gemma 3 1B IT on the experimental candidate `7rc1`, float32: TP=1, TP=2/PP=1, TP=1/PP=2 | 7rc1 (unpublished) | Kaggle 2×T4, 2026-12-04 (attempt `20261204T180648Z-2b821454`) | passed; evidence belongs to 7rc1, not to build 5 ([CANDIDATE_7RC1_EVIDENCE.md](CANDIDATE_7RC1_EVIDENCE.md)) |
 
 ## Gemma 3 1B IT on build 5
 
@@ -32,4 +32,4 @@ layout was never run and the SDK refuses it on the supported target (world size 
 * Notebook [04](../notebooks/04_enigma_stokastisk_build5_gemma3_1b_parallel_firebase.ipynb) can run the stock wheel or the candidate; each
   result belongs to the artifact it names. TP=2 with PP=2 needs four GPUs and stays gated.
 
-Notebooks 01-04 in `notebooks/` are generated in the Enigma repository; do not edit them here.
+Notebooks 01-07 in `notebooks/` are generated in the Enigma repository; do not edit them here.
