@@ -109,3 +109,18 @@ Peak memory is close to the configured limit (0.65 × 15,360 MiB ≈ 9,984 MiB) 
 It is **not** the size of the model: the weights take 3.86 GiB on one GPU in FP32. The checkpoint stores BF16; FP32 represents every BF16
 value exactly at twice the size. That says nothing about FP16, which has a narrower exponent range and which this engine refuses for
 Gemma 3. TP=2 with PP=2 needs 2 × 2 = 4 GPUs.
+
+## 2026-12-05 and 2026-12-06 runs
+
+Owner's Kaggle 2×T4 runs of the first versions of notebooks 05-07 (connector `551518d`). Archives and executed notebooks are not committed.
+
+| Run | Result | Evidence SHA-256 |
+|---|---|---|
+| 05, Qwen2.5 FP16 | NCCL PASS. 0.5B TP=1 PASS. Six TP=2 / PP=2 cases (0.5B, 3B, Coder-7B) recorded FAIL on serving; streaming, structured output and shutdown PASS in all seven | `9f3b3617b65620b8192e73675c26b33bc5ad61b19eb607d5631e2aaf7042251f` |
+| 06, Gemma 3 TP=1 | Offline, serving, benchmark, shutdown PASS; Playground PASS (2 verified jobs); independent live health PASS | `af2fe4167f49e325341a9f417592b52bafc46d74e799459003f95196b7a1ecbc` |
+| 07, Gemma 3 PP=2 (owner-edited copy) | Offline proof PASS; serving recorded FAIL; shutdown PASS; Playground not reached | no archive |
+
+**Cause of the serving FAILs:** the connector required a rank assignment log line from every worker, but vLLM 0.25.1 logs it for rank 0 only.
+[enigma#16](https://github.com/stokastisk-ai/enigma/pull/16) fixes the check. Replayed on the seven 05 server logs it finds the requested layout in each,
+but a replay is not a run: those cases stay FAIL until the rewritten notebook 05 passes on a T4.
+
