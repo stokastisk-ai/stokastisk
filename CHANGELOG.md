@@ -1,5 +1,7 @@
 # Changelog
 
+**Documentation, 2026-12-08:** added the compatibility matrix derived from existing records, corrected the documented return value of `apply_environment()` (only the NCCL variables it set), and described build 7 as the current recommended release. No code, wheel or evidence change; nothing was run.
+
 ## 2026-12-08 - build 7: SM75 attention fits the T4 for Gemma 3 (project version 0.1.0 unchanged)
 
 Build 5 plus one change to vLLM's unified Triton attention so that global FP32 attention with head size 256 uses 49,152 instead of 81,920 bytes of shared memory on a Tesla T4. No CUDA binary was rebuilt. `stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl`, 38,057,907 bytes, SHA-256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4`. It differs only in the build tag and file manifest from the candidate `7rc1` that passed Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) on 2×T4 on 2026-12-06; build 7's own bytes were not run on Kaggle. Build 5 is withdrawn as an install target and the package index lists build 7 only.

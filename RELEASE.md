@@ -1,6 +1,6 @@
 # Release — Stokastisk 0.1.0
 
-Project version **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); git tag / GitHub release `v0.1.0` is unchanged. The PEP 427 **build tag** is independent of the version: build 7 is the only published build. Machine-readable identities: [RELEASE.json](RELEASE.json).
+Project version **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); git tag / GitHub release `v0.1.0` is unchanged. The PEP 427 **build tag** is independent of the version: build 7 is the current recommended release. Machine-readable identities: [RELEASE.json](RELEASE.json).
 
 | Build | File | Size | SHA256 | Role |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Build 7 is build 5 plus one hash-guarded change to `vllm/v1/attention/ops/triton
 | Tested equivalent | `0.1.0-7rc1`, which differs from build 7 only in the build tag and file manifest, ran on Kaggle 2 × T4 on 2026-12-06: Qwen2.5-0.5B and 3B in TP=1, TP=2/PP=1 and TP=1/PP=2, Qwen2.5-Coder-7B in TP=2/PP=1 and TP=1/PP=2 (FP16), and Gemma 3 1B IT (FP32) in all three layouts, with the OpenAI-compatible server, streaming, structured output (Qwen) and clean shutdown | **Kaggle-tested** ([evidence](docs/CANDIDATE_7RC1_EVIDENCE.md)) |
 | **Build 7** | independent wheel audit, reproducible build, member delta | **verified on CPU**. **Build 7's own bytes were not run on Kaggle.** |
 
-Build 5 is withdrawn as an install target. It remains the build input of build 7, fetched from a pinned Hugging Face revision recorded in `RELEASE.json`.
+Build 5 is withdrawn as an install target, although its file is still downloadable from Hugging Face until it is retired. It remains the build input of build 7, fetched from a pinned Hugging Face revision recorded in `RELEASE.json`.
 
 ## History: what builds 4 and 5 changed (and what they did not)
 **Build 5** differs from build 4 in three wheel members: `stokastisk/serving.py`, `WHEEL` and `RECORD`. In `serving.py` only string constants changed: the `MissingDependencyError` remedy for missing server packages now says to reinstall with the pinned command in `INSTALL.md` instead of naming the removed bundle installer (the audit proves the AST is identical once strings are blanked). 2,579 of 2,582 members are byte-identical to build 4, including all 2,517 `vllm/**` files, all 6 native binaries, `METADATA` and every dependency pin; no CUDA binary was rebuilt.

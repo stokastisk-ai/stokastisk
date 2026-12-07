@@ -1,0 +1,353 @@
+{
+ "schema": 1,
+ "note": "Derived from existing execution records only; no new run. Every row was executed on 0.1.0-7rc1, not on the published build 7 file.",
+ "published_release": {
+  "wheel": "stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
+  "size": 38057907,
+  "sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4",
+  "executed_on_gpu": false
+ },
+ "executed_artifact": {
+  "wheel": "stokastisk-0.1.0-7rc1-cp313-cp313-linux_x86_64.whl",
+  "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+  "differs_from_published_only_in": [
+   "WHEEL",
+   "RECORD"
+  ]
+ },
+ "platform": {
+  "host": "Kaggle notebook",
+  "gpus": "2 x Tesla T4 (SM75), 15360 MiB each",
+  "python": "3.13",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "triton": "3.6.0",
+  "vllm": "0.25.1",
+  "attention_backend": "TRITON_ATTN",
+  "structured_output_backend": "xgrammar"
+ },
+ "common_settings": {
+  "enforce_eager": true,
+  "disable_custom_all_reduce": true,
+  "kv_cache_dtype": "auto"
+ },
+ "unsupported": [
+  "bfloat16 on SM75",
+  "float16 for Gemma 3 (refused by the engine)",
+  "TP=2 with PP=2 (needs 4 GPUs)"
+ ],
+ "rows": [
+  {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "mode": "TP1",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13513.0,
+    0.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "mode": "TP2",
+   "tensor_parallel_size": 2,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13883.0,
+    13883.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+   "mode": "PP2",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 2,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "EXPERIMENTAL",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13195.0,
+    13607.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "mode": "TP1",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13559.0,
+    0.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "mode": "TP2",
+   "tensor_parallel_size": 2,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13853.0,
+    13853.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "mode": "PP2",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 2,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "EXPERIMENTAL",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13203.0,
+    13647.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "mode": "TP1",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "BLOCKED_INSUFFICIENT_MEMORY",
+   "serving": "BLOCKED",
+   "streaming": "BLOCKED",
+   "structured_output": "BLOCKED",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": null,
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "mode": "TP2",
+   "tensor_parallel_size": 2,
+   "pipeline_parallel_size": 1,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13879.0,
+    13879.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+   "mode": "PP2",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 2,
+   "dtype": "float16",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.88,
+   "extra_args": [],
+   "status": "EXPERIMENTAL",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "PASS",
+   "offline_generation": "NOT_RECORDED",
+   "telemetry": "NOT_RECORDED",
+   "playground": "NOT_RECORDED",
+   "gpu_memory_used_mib": [
+    13173.0,
+    13581.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-06-qwen25-regression.json"
+   ]
+  },
+  {
+   "model": "google/gemma-3-1b-it",
+   "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+   "mode": "TP1",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 1,
+   "dtype": "float32",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.65,
+   "extra_args": [
+    "--max-num-seqs",
+    "8"
+   ],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "NOT_TESTED",
+   "offline_generation": "PASS",
+   "telemetry": "PASS",
+   "playground": "PASS",
+   "gpu_memory_used_mib": [
+    9771.0,
+    0.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-04-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-live-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-interactive.json"
+   ]
+  },
+  {
+   "model": "google/gemma-3-1b-it",
+   "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+   "mode": "TP2",
+   "tensor_parallel_size": 2,
+   "pipeline_parallel_size": 1,
+   "dtype": "float32",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.65,
+   "extra_args": [
+    "--max-num-seqs",
+    "8"
+   ],
+   "status": "PASS",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "NOT_TESTED",
+   "offline_generation": "PASS",
+   "telemetry": "PASS",
+   "playground": "PASS",
+   "gpu_memory_used_mib": [
+    9885.0,
+    9885.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-04-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-live-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-interactive.json"
+   ]
+  },
+  {
+   "model": "google/gemma-3-1b-it",
+   "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+   "mode": "PP2",
+   "tensor_parallel_size": 1,
+   "pipeline_parallel_size": 2,
+   "dtype": "float32",
+   "max_model_len": 2048,
+   "gpu_memory_utilization": 0.65,
+   "extra_args": [
+    "--max-num-seqs",
+    "8"
+   ],
+   "status": "EXPERIMENTAL",
+   "serving": "PASS",
+   "streaming": "PASS",
+   "structured_output": "NOT_TESTED",
+   "offline_generation": "PASS",
+   "telemetry": "PASS",
+   "playground": "PASS",
+   "gpu_memory_used_mib": [
+    9803.0,
+    9865.0
+   ],
+   "evidence": [
+    "evidence/candidate-7rc1/2026-12-04-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-live-acceptance.json",
+    "evidence/candidate-7rc1/2026-12-06-interactive.json"
+   ]
+  }
+ ]
+}
