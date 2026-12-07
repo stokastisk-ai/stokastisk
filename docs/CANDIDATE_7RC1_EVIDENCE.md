@@ -124,3 +124,44 @@ Owner's Kaggle 2×T4 runs of the first versions of notebooks 05-07 (connector `5
 [enigma#16](https://github.com/stokastisk-ai/enigma/pull/16) fixes the check. Replayed on the seven 05 server logs it finds the requested layout in each,
 but a replay is not a run: those cases stay FAIL until the rewritten notebook 05 passes on a T4.
 
+## 2026-12-06 reruns: all executed layouts pass
+
+Owner's Kaggle 2×T4 runs of the stepped notebooks 05-07 (connector `2b94aff33a2746e3c4b3000c28c53ff7125b4928`, candidate wheel
+`b07bb7adaff26b7f…`). Times are UTC. The executed code cells are the generated ones, unedited. Every archive manifest verified and no secret pattern was found.
+Redacted records are in [`evidence/candidate-7rc1/`](../evidence/candidate-7rc1/); archives and executed notebooks are not committed.
+
+| Run | Attempt | Result | Evidence ZIP SHA-256 |
+|---|---|---|---|
+| [05, Qwen2.5 FP16](../evidence/candidate-7rc1/2026-12-06-qwen25-regression.json) | `20261206T221221Z-5e21a5be` | 8 of 8 executed cases PASS (serving, streaming, structured output, shutdown); Coder-7B TP=1 BLOCKED by memory | `0340bc29f5df23c9b59dbbb903f7313ba52265b4cb6584ecc36d6377a062a868` |
+| [06, Gemma 3 FP32 acceptance](../evidence/candidate-7rc1/2026-12-06-live-acceptance.json) | `20261206T224305Z-e50a5ffe` | TP=1, TP=2, PP=2 PASS offline, serving, benchmark, shutdown; Playground 6 of 6 jobs verified (2 per layout); independent live health PASS per layout | `57092e1fa8cd19390e7737fc7f6546b5357bf2dc6d9ba7776192fd47a30ae2ff` |
+| [07, Gemma 3 FP32 interactive](../evidence/candidate-7rc1/2026-12-06-interactive.json) | `20261206T234135Z-5998bd38` | the same layouts PASS; Playground 17 of 17 jobs verified (7, 6, 4); independent live health PASS per layout | `35a89eeb4168534bf22c442b9532678d447ae6f445ce10c143653928d23243da` |
+
+TP=2 with PP=2 stays BLOCKED (needs 4 GPUs). This closes the open rows of the 2026-12-05 runs: with the corrected rank check, the serving
+workers show the requested layout on their assigned GPUs.
+
+### Qwen2.5 on 7rc1
+
+One streamed request per case, so these are smoke timings, not a benchmark.
+
+| Model | TP=1 tokens/s | TP=2 tokens/s | PP=2 tokens/s |
+|---|---:|---:|---:|
+| Qwen2.5-0.5B-Instruct | 37.2 | 12.0 | 34.9 |
+| Qwen2.5-3B-Instruct | 26.1 | 11.4 | 27.3 |
+| Qwen2.5-Coder-7B-Instruct | does not fit | 13.5 | 15.1 |
+
+### Gemma 3 1B IT benchmark, two more sessions
+
+Same definition as the 2026-12-04 benchmark above. Values are 06 / 07.
+
+| Metric | TP=1 | TP=2 | PP=2 |
+|---|---:|---:|---:|
+| Cold start, s | 52 / 50 | 70 / 68 | 66 / 64 |
+| TTFT p50, ms | 84.8 / 76.9 | 79.7 / 83.2 | 69.1 / 65.0 |
+| Output tokens/s per request, p50 | 24.7 / 26.8 | 14.2 / 14.7 | 27.3 / 29.1 |
+| 4 concurrent, aggregate tokens/s | 81.5 / 90.8 | 48.3 / 49.9 | 88.9 / 99.7 |
+
+### Observed in these runs
+
+* Stopping the TP=2 server logs one `EngineDeadError` traceback from vLLM after the shutdown signal (06 and 07). The engine exited with code 0
+  and the port and GPU memory were released.
+* A Playground reply that reaches *Max new tokens* (default 256) is stored as completed; the console does not mark it as cut off.

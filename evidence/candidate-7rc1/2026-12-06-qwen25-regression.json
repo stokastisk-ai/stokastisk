@@ -1,0 +1,266 @@
+{
+ "schema": 1,
+ "attempt": "20261206T221221Z-5e21a5be",
+ "notebook_id": "05_stokastisk_candidate_qwen25_regression_t4",
+ "archive": {
+  "sha256": "0340bc29f5df23c9b59dbbb903f7313ba52265b4cb6584ecc36d6377a062a868",
+  "size": 163063,
+  "members": 30,
+  "manifest_listed": 29,
+  "manifest_ok": true,
+  "secret_pattern_counts": {}
+ },
+ "matrix": {
+  "wheel_build5": "PASS",
+  "sdk_artifact": {
+   "artifact": "candidate-7rc1",
+   "build": "7rc1",
+   "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+   "content_digest": "4c0b43ded64d83406b0ad3adba1ffb7179bac8cd6eb089dcfb40cc023e47973e",
+   "patch_sha256": "b0dba9779077743376f47614806ae07cf48a4bda40a7bf48c95f2ea0d917c76c",
+   "base_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+   "installed": "PASS"
+  },
+  "nccl_preflight": "PASS",
+  "cases": {
+   "qwen25-0.5b.TP1": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-3b.TP1": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-0.5b.TP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-3b.TP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-coder-7b.TP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-0.5b.PP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-3b.PP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-coder-7b.PP2": {
+    "overall": "PASS",
+    "serving": "PASS",
+    "streaming": "PASS",
+    "structured_output": "PASS",
+    "shutdown": "PASS"
+   },
+   "qwen25-coder-7b.TP1": {
+    "overall": "BLOCKED_INSUFFICIENT_MEMORY"
+   }
+  },
+  "TP2_PP2": "BLOCKED_INSUFFICIENT_GPUS",
+  "live_by_mode": {}
+ },
+ "provenance": {
+  "connector_revision": "2b94aff33a2746e3c4b3000c28c53ff7125b4928",
+  "base_wheel_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+  "sdk": {
+   "artifact": "candidate-7rc1",
+   "build": "7rc1",
+   "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+   "content_digest": "4c0b43ded64d83406b0ad3adba1ffb7179bac8cd6eb089dcfb40cc023e47973e",
+   "patch_sha256": "b0dba9779077743376f47614806ae07cf48a4bda40a7bf48c95f2ea0d917c76c",
+   "base_sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+  },
+  "stokastisk_candidate_revision": "4257b99cfdd04ba9c9387a23acd693533b1d30ea",
+  "model": {
+   "model_id": null,
+   "revision": null,
+   "architecture": null,
+   "model_type": null,
+   "source_dtype": null,
+   "source_parameters": null,
+   "quantization": null
+  },
+  "runtime_dtype": null
+ },
+ "topology": [
+  {
+   "index": 0,
+   "name": "Tesla T4",
+   "compute_capability": "7.5",
+   "driver": "580.178.04",
+   "memory": "15360 MiB"
+  },
+  {
+   "index": 1,
+   "name": "Tesla T4",
+   "compute_capability": "7.5",
+   "driver": "580.178.04",
+   "memory": "15360 MiB"
+  }
+ ],
+ "nccl": {
+  "ok": true,
+  "world_size": 2,
+  "distinct_gpus": 2,
+  "versions": [
+   "2.28.9"
+  ],
+  "all_sums_ok": true
+ },
+ "pip_check": {
+  "conflicts_before": 8,
+  "conflicts_after": 8,
+  "introduced": [],
+  "reported_introduced_matches": true
+ },
+ "case_metrics": {
+  "qwen25-0.5b.PP2": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "tp": 1,
+   "pp": 2,
+   "dtype": "float16",
+   "cold_start_s": 62.1,
+   "ttft_s": 0.219,
+   "e2e_s": 2.083,
+   "completion_tokens": 66,
+   "output_tokens_per_s": 34.9,
+   "gpu_memory_used_mib": [
+    13195.0,
+    13607.0
+   ]
+  },
+  "qwen25-0.5b.TP1": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "tp": 1,
+   "pp": 1,
+   "dtype": "float16",
+   "cold_start_s": 98.2,
+   "ttft_s": 2.294,
+   "e2e_s": 4.039,
+   "completion_tokens": 66,
+   "output_tokens_per_s": 37.2,
+   "gpu_memory_used_mib": [
+    13513.0,
+    0.0
+   ]
+  },
+  "qwen25-0.5b.TP2": {
+   "model": "Qwen/Qwen2.5-0.5B-Instruct",
+   "tp": 2,
+   "pp": 1,
+   "dtype": "float16",
+   "cold_start_s": 80.1,
+   "ttft_s": 0.918,
+   "e2e_s": 6.346,
+   "completion_tokens": 66,
+   "output_tokens_per_s": 12.0,
+   "gpu_memory_used_mib": [
+    13883.0,
+    13883.0
+   ]
+  },
+  "qwen25-3b.PP2": {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "tp": 1,
+   "pp": 2,
+   "dtype": "float16",
+   "cold_start_s": 64.1,
+   "ttft_s": 0.156,
+   "e2e_s": 3.63,
+   "completion_tokens": 96,
+   "output_tokens_per_s": 27.3,
+   "gpu_memory_used_mib": [
+    13203.0,
+    13647.0
+   ]
+  },
+  "qwen25-3b.TP1": {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "tp": 1,
+   "pp": 1,
+   "dtype": "float16",
+   "cold_start_s": 48.1,
+   "ttft_s": 1.993,
+   "e2e_s": 5.633,
+   "completion_tokens": 96,
+   "output_tokens_per_s": 26.1,
+   "gpu_memory_used_mib": [
+    13559.0,
+    0.0
+   ]
+  },
+  "qwen25-3b.TP2": {
+   "model": "Qwen/Qwen2.5-3B-Instruct",
+   "tp": 2,
+   "pp": 1,
+   "dtype": "float16",
+   "cold_start_s": 60.0,
+   "ttft_s": 1.043,
+   "e2e_s": 9.373,
+   "completion_tokens": 96,
+   "output_tokens_per_s": 11.4,
+   "gpu_memory_used_mib": [
+    13853.0,
+    13853.0
+   ]
+  },
+  "qwen25-coder-7b.PP2": {
+   "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "tp": 1,
+   "pp": 2,
+   "dtype": "float16",
+   "cold_start_s": 88.1,
+   "ttft_s": 1.094,
+   "e2e_s": 7.394,
+   "completion_tokens": 96,
+   "output_tokens_per_s": 15.1,
+   "gpu_memory_used_mib": [
+    13173.0,
+    13581.0
+   ]
+  },
+  "qwen25-coder-7b.TP2": {
+   "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "tp": 2,
+   "pp": 1,
+   "dtype": "float16",
+   "cold_start_s": 129.2,
+   "ttft_s": 1.122,
+   "e2e_s": 8.179,
+   "completion_tokens": 96,
+   "output_tokens_per_s": 13.5,
+   "gpu_memory_used_mib": [
+    13879.0,
+    13879.0
+   ]
+  }
+ },
+ "case_metrics_note": "One streamed request per case; not a benchmark."
+}
