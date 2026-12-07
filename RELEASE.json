@@ -8,7 +8,7 @@
       "size": 38057907,
       "sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4",
       "url": "https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
-      "role": "current (only published build)",
+      "role": "current recommended release",
       "changes_vs_build_5": "vllm/v1/attention/ops/triton_unified_attention.py: SM75 shared-memory tile for global FP32 head-256 attention; plus WHEEL (build tag) and RECORD. Native binaries, METADATA and every dependency pin byte-identical",
       "executed_on_kaggle": false,
       "kaggle_evidence": "the candidate 0.1.0-7rc1 (sha256 b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b), which differs from build 7 only in WHEEL and RECORD, ran on Kaggle 2xT4 on 2026-12-06 (docs/CANDIDATE_7RC1_EVIDENCE.md); these exact bytes were not run"

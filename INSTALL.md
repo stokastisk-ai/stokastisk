@@ -11,4 +11,11 @@ pip downloads the 38 MB wheel from the Hugging Face CDN, **refuses it if its SHA
 ## Why not `--extra-index-url`?
 `pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/` also works (the index lists the same build‑7 file with the same SHA256), but `--extra-index-url` makes pip consider **PyPI as well as the extra index** and pick the best match. If someone later published a different project named `stokastisk` on PyPI, pip could install that instead. The name is unregistered on PyPI today; the pinned command above removes the question. The index is kept as a convenience only.
 
-Only build 7 is published; there is no older build to roll back to. To reinstall it cleanly (also when an older build is already installed, because the version string is `0.1.0` for both) use `--force-reinstall --no-deps` with the same pinned command. Uninstall: `pip uninstall stokastisk`.
+Build 7 is the current recommended release. The version string is `0.1.0` for every build, so check the installed `WHEEL` file for `Build: 7`:
+
+```python
+import importlib.metadata as md
+print(md.distribution("stokastisk").read_text("WHEEL"))
+```
+
+To replace an older build that already installed the dependencies, add `--force-reinstall --no-deps` to the pinned command, then restart the kernel if `stokastisk` or `vllm` was imported. On a fresh session install without those options. pip may change a preinstalled package to satisfy a pin (on the recorded Kaggle image: `pydantic-settings` 2.16.3 → 2.16.2). Uninstall: `pip uninstall stokastisk`.

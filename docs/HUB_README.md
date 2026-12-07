@@ -42,13 +42,13 @@ then run `!python main.py` (in a script keep engine code under the `__main__` gu
 |---|---|---|---|
 | `wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl` | 38,057,907 B | `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4` | **current** (build 7) |
 
-The wheel belongs to project version 0.1.0 (locked); its PEP 427 build tag is 7. It is the only published build.
+The wheel belongs to project version 0.1.0 (locked); its PEP 427 build tag is 7. It is the current recommended release; an older build 5 file may still be listed under `wheels/` and should not be installed.
 
 ## Status — what was run where
 * **Tested equivalent:** `0.1.0-7rc1`, which differs from build 7 only in the build tag and file manifest, ran on Kaggle 2 × T4 on 2026-12-06: Qwen2.5-0.5B and 3B in TP=1, TP=2/PP=1 and TP=1/PP=2, Qwen2.5-Coder-7B in TP=2/PP=1 and TP=1/PP=2 (FP16), and Gemma 3 1B IT (FP32) in all three layouts, with the OpenAI-compatible server, streaming, structured output (Qwen) and clean shutdown.
 * **Build 7 (this install):** build 5 plus one change to `vllm/v1/attention/ops/triton_unified_attention.py` so that global FP32 attention with head size 256 fits the T4's 64 KiB shared memory (needed for Gemma 3). No CUDA binary was rebuilt. **Build 7's own bytes were not run on Kaggle.**
 * Gemma 3 requires `dtype="float32"` and accepting its licence on Hugging Face.
-* `stokastisk.check_model(model_id)` reports only the earlier build-3 runs; newer evidence is in the GitHub repository.
+* `stokastisk.check_model(model_id)` knows only the earlier build-3 runs. `UNKNOWN_REQUIRES_EVIDENCE` there does not mean unsupported; see the [compatibility matrix](https://github.com/stokastisk-ai/stokastisk/blob/main/docs/COMPATIBILITY.md).
 * Unsupported: bfloat16, Flash*, FP8/FP4, L4/SM89, Mistral‑family models, OpenTelemetry exporters, SageMaker endpoints.
 
 ## License

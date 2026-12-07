@@ -2,6 +2,9 @@
 
 Everything on this page is safe to run **before** starting an engine, and most of it works without a GPU.
 
+> **The registry behind `check_model` is older than the release.** It records only the build 3 runs. `UNKNOWN_REQUIRES_EVIDENCE` (for example for Gemma 3,
+> which ran in FP32 on the build 7 equivalent) means "not in the embedded registry", not "unsupported". Newer evidence: the [compatibility matrix](https://stokastisk-ai.github.io/models/).
+
 ## Environment
 
 ```python

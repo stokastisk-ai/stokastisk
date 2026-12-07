@@ -81,7 +81,7 @@ Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46
 2. xgrammar 0.2.3 is older than the 0.2.5.post1 vLLM was developed against (inside vLLM's declared range; JSON-schema constrained decoding Kaggle-tested). A grammar cannot make a model stop: bound open-ended schema fields.
 3. Offline generation cannot be cancelled: `timeout=` raises, the request runs on and later calls wait for it.
 4. `ReplicaPool` workers are non-daemon; a hard-killed parent leaves them (Kaggle ends the session anyway).
-5. Only the three models above were run. LoRA, multimodal, CUDA graphs, speculative decoding and other checkpoints are unverified; the 7B run leaves little GPU memory.
+5. The build 3 runs above cover three Qwen2.5 models; later `7rc1` runs add Gemma 3 1B IT in FP32 ([compatibility matrix](COMPATIBILITY.md)). LoRA, multimodal, CUDA graphs, speculative decoding and other checkpoints are unverified; the 7B run leaves little GPU memory.
 6. The observability exporters conflict with Kaggle's protobuf 7.x and are unsupported.
 7. `--extra-index-url` (the optional convenience index) also searches PyPI; the recommended command does not use it.
 8. The raw original Kaggle archives (about 17 MB, mostly Triton caches) are kept outside the repository; only their reports and logs, plus their hashes, are archived.

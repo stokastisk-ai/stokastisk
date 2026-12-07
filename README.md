@@ -13,7 +13,7 @@ In a Kaggle cell write it as `!pip install stokastisk --extra-index-url https://
 
 | | |
 |---|---|
-| Project version | **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); current wheel build tag **7**, the only published build ([RELEASE.md](RELEASE.md)) |
+| Project version | **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); current recommended release is wheel build **7** ([RELEASE.md](RELEASE.md)); what ran on which model: [compatibility matrix](docs/COMPATIBILITY.md) |
 | Runtime | Python 3.13 · vLLM 0.25.1 · PyTorch 2.11.0+cu130 · Triton 3.6.0 · CUDA 13.0 · 2 × Tesla T4 |
 | Attention | `TRITON_ATTN` only — no FlashAttention / FlashInfer / FlashMLA code is shipped (requesting one raises `ProhibitedBackendError`) |
 | Structured output | xgrammar 0.2.3, pinned (never `auto`); every output validated against its schema |
@@ -85,6 +85,8 @@ Details in [RELEASE.md](RELEASE.md), [docs/PRODUCTION_READINESS.md](docs/PRODUCT
 | Earlier acceptance of the stable line (build 3, notebooks 15, 16, 18, 19) | historical; archived in [evidence/kaggle/](evidence/kaggle/) |
 
 Gemma 3 needs `float32` (the T4 has no native bfloat16 and vLLM refuses float16 for it). The wheel's `stokastisk.check_model()` still reports only the build-3 runs, so it answers `UNKNOWN_REQUIRES_EVIDENCE` for Gemma 3 and other newer cases.
+
+`check_model()` answers from a registry inside the wheel that predates these runs; `UNKNOWN_REQUIRES_EVIDENCE` there does not mean inference is unsupported ([details](docs/COMPATIBILITY.md)).
 
 ## Documentation
 Full user guide (Kaggle): **<https://stokastisk-ai.github.io/stokastisk/docs/>** — source in [docs/guide/](docs/guide/index.md): [getting started](docs/guide/getting-started.md) · [configuration](docs/guide/configuration.md) · [LLM engine](docs/guide/engine.md) · [structured output](docs/guide/structured-output.md) · [server](docs/guide/server.md) · [two GPUs](docs/guide/multi-gpu.md) · [diagnostics](docs/guide/diagnostics.md) · [errors](docs/guide/errors.md) · [advanced](docs/guide/advanced.md) · [troubleshooting](docs/guide/troubleshooting.md) · [API reference](docs/guide/api-reference.md).
