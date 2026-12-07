@@ -29,7 +29,7 @@ layout was never run and the SDK refuses it on the supported target (world size 
 * In `float32`, build 5 cannot start this model on a T4: the unified-attention kernel for the **global** (no sliding window) layers needs
   81920 bytes of shared memory with a 32-token K/V tile. This is a per-kernel limit, not VRAM exhaustion, and no run-time setting of
   build 5 changes that tile. A source change is therefore needed; it is proposed as an experimental candidate with its own build tag.
-* Notebook [04](../notebooks/04_enigma_stokastisk_build5_gemma3_1b_parallel_firebase.ipynb) can run the stock wheel or the candidate; each
+* Notebook [04](../notebooks/04_enigma_stokastisk_build7_gemma3_1b_parallel_firebase.ipynb) (now installs build 7) could run the stock wheel or the candidate at the time; each
   result belongs to the artifact it names. TP=2 with PP=2 needs four GPUs and stays gated.
 
 Notebooks 01-07 in `notebooks/` are generated in the Enigma repository; do not edit them here.
