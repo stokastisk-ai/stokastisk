@@ -1,6 +1,6 @@
 # Experimental candidate `0.1.0-7rc1`: Kaggle 2×T4 evidence, 2026-12-04
 
-**Status: experimental. Not published, not promoted, not a supported install target.** Build 5 stays the only released wheel.
+**Status (2026-12-08): published as wheel build 7**, which differs from this candidate only in `WHEEL` and `RECORD`. `7rc1` itself was never published; the results below are its results.
 
 Source of every number here: the redacted record [`evidence/candidate-7rc1/2026-12-04-acceptance.json`](../evidence/candidate-7rc1/2026-12-04-acceptance.json),
 produced by `scripts/audit/inspect_kaggle_evidence.py` from the owner's evidence archive of attempt `20261204T180648Z-2b821454`

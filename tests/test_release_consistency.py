@@ -17,8 +17,8 @@ DOCS = ["README.md", "INSTALL.md", "docs/HUB_README.md", "docs/guide/getting-sta
 class ReleaseConsistency(unittest.TestCase):
     def test_project_version_and_build_tags(self):
         self.assertEqual(REL["project_version"], "0.1.0"); self.assertEqual((ROOT / "VERSION").read_text(), "0.1.0\n")
-        self.assertRegex(CUR["filename"], r"^stokastisk-0\.1\.0-5-cp313-cp313-linux_x86_64\.whl$"); self.assertEqual(list(REL["builds"]), ["5"]); self.assertEqual(REL["current_build"], 5)
-        self.assertEqual(sorted(REL["withdrawn_builds"]), ["3", "4"]); self.assertEqual(REL["withdrawn_builds"]["4"]["sha256"], BUILD4_SHA)
+        self.assertRegex(CUR["filename"], r"^stokastisk-0\.1\.0-7-cp313-cp313-linux_x86_64\.whl$"); self.assertEqual(list(REL["builds"]), ["7"]); self.assertEqual(REL["current_build"], 7)
+        self.assertEqual(sorted(REL["withdrawn_builds"]), ["3", "4", "5"]); self.assertEqual(REL["withdrawn_builds"]["5"]["sha256"], REL["base_build5_wheel"]["sha256"]); self.assertEqual(REL["withdrawn_builds"]["4"]["sha256"], BUILD4_SHA)
         self.assertEqual(WITHDRAWN["sha256"], BUILD3_SHA); self.assertIn("withdrawn", WITHDRAWN["status"])
         self.assertEqual(REL["base_vllm_wheel"]["sha256"], "cc3bcafb6516791990ca302073ae153a08465d3df1e460d666e3ec09b4e98f5e")
         self.assertTrue(CUR["url"].endswith("/" + CUR["filename"])); self.assertEqual(re.fullmatch(r"[0-9a-f]{64}", CUR["sha256"]) is not None, True)
@@ -63,19 +63,19 @@ class ReleaseConsistency(unittest.TestCase):
 
 
 class ArchivedBuildReport(unittest.TestCase):
-    """evidence/release/build-5/ is the archived audit of the current wheel; it must describe exactly the wheel RELEASE.json names."""
+    """evidence/release/build-5/ is the archived audit of build 5, the build input of the current wheel; evidence/release/build-7/ audits the current one."""
     D = ROOT / "evidence/release/build-5"
 
     def test_manifest_matches_release_json(self):
         m = json.loads((self.D / "release-manifest.json").read_text())
         self.assertEqual((m["project_version"], m["build_tag"]), ("0.1.0", "5"))
-        self.assertEqual({k: m["wheel"][k] for k in ("filename", "size", "sha256")}, {k: CUR[k] for k in ("filename", "size", "sha256")})
+        self.assertEqual({k: m["wheel"][k] for k in ("filename", "size", "sha256")}, {k: REL["base_build5_wheel"][k] for k in ("filename", "size", "sha256")})
         self.assertEqual(m["base_vllm_wheel"]["sha256"], REL["base_vllm_wheel"]["sha256"])
         v = m["verification"]
         self.assertFalse(v["this_build_executed_on_kaggle"]); self.assertTrue(v["build3_kaggle_acceptance"]["executed_on_kaggle"]); self.assertIn("NOT_RUN", v["this_build_kaggle_status"])
         self.assertTrue(v["inference_code_equivalent_to_previous_build"]["proven_by_delta_audit"])
         self.assertEqual((v["cpu_verification"]["wheel_audit"], v["cpu_verification"]["delta_audit"], v["cpu_verification"]["reproducible_build"]), ("PASS", "PASS", True))
-        self.assertEqual(m["publication"]["huggingface_wheel"]["remote_redownloaded_sha256"], CUR["sha256"])
+        self.assertEqual(m["publication"]["huggingface_wheel"]["remote_redownloaded_sha256"], REL["base_build5_wheel"]["sha256"])
         self.assertEqual(m["audits"]["delta_vs_reference"]["reference"]["sha256"], BUILD4_SHA)          # audited against build 4 while it was still published
 
     def test_delta_report_shows_only_the_approved_changes(self):
@@ -84,8 +84,16 @@ class ArchivedBuildReport(unittest.TestCase):
         self.assertEqual((s["added"], s["removed"], s["changed"]), (0, 0, 3)); self.assertEqual(s["vllm_members"], s["vllm_members_identical"]); self.assertEqual(s["native_binaries"], s["native_binaries_identical"])
         self.assertEqual(sorted(r["member"] for r in d["changed_members"]), sorted(["stokastisk/serving.py", "stokastisk-0.1.0.dist-info/RECORD", "stokastisk-0.1.0.dist-info/WHEEL"]))
         self.assertTrue(d["ast_analysis"]["stokastisk/serving.py"]["string_literals_only_change"])
-        self.assertEqual(d["new_wheel"]["sha256"], CUR["sha256"]); self.assertTrue(all(c["status"] == "PASS" for c in d["checks"]))
+        self.assertEqual(d["new_wheel"]["sha256"], REL["base_build5_wheel"]["sha256"]); self.assertTrue(all(c["status"] == "PASS" for c in d["checks"]))
         self.assertEqual(json.loads((self.D / "reports/verify.json").read_text())["status"], "PASS")
+
+    def test_current_build_archive_describes_the_published_wheel(self):
+        m = json.loads((ROOT / "evidence/release/build-7/release-manifest.json").read_text())
+        self.assertEqual({k: m["wheel"][k] for k in ("filename", "size", "sha256")}, {k: CUR[k] for k in ("filename", "size", "sha256")})
+        self.assertEqual(m["build"]["base_wheel"]["sha256"], REL["base_build5_wheel"]["sha256"])
+        self.assertEqual(len(m["delta_vs_build_5"]), 3); self.assertEqual(len(m["delta_vs_tested_7rc1"]), 2)
+        self.assertFalse(m["verification"]["this_build_executed_on_kaggle"])
+        self.assertEqual(json.loads((ROOT / "evidence/release/build-7/reports/verify.json").read_text())["status"], "PASS")
 
 
 if __name__ == "__main__":

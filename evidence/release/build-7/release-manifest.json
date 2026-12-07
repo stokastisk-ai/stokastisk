@@ -1,0 +1,49 @@
+{
+ "project_version": "0.1.0",
+ "build_tag": "7",
+ "wheel": {
+  "filename": "stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
+  "size": 38057907,
+  "sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
+ },
+ "build": {
+  "command": "python3.13 scripts/release/build_sm75_wheel.py <build-5 wheel> <out>",
+  "base_wheel": {
+   "filename": "stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
+   "sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+  },
+  "second_build_sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
+ },
+ "base_vllm_wheel": {
+  "filename": "vllm-0.25.1-cp38-abi3-linux_x86_64.whl",
+  "size": 38067501,
+  "sha256": "cc3bcafb6516791990ca302073ae153a08465d3df1e460d666e3ec09b4e98f5e"
+ },
+ "delta_vs_build_5": [
+  "stokastisk-0.1.0.dist-info/RECORD",
+  "stokastisk-0.1.0.dist-info/WHEEL",
+  "vllm/v1/attention/ops/triton_unified_attention.py"
+ ],
+ "delta_vs_tested_7rc1": [
+  "stokastisk-0.1.0.dist-info/RECORD",
+  "stokastisk-0.1.0.dist-info/WHEEL"
+ ],
+ "members": 2582,
+ "verification": {
+  "wheel_audit": "PASS",
+  "checks": 21,
+  "this_build_executed_on_kaggle": false,
+  "tested_equivalent": {
+   "wheel": "stokastisk-0.1.0-7rc1-cp313-cp313-linux_x86_64.whl",
+   "sha256": "b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b",
+   "kaggle_date": "2026-12-06"
+  }
+ },
+ "publication": {
+  "huggingface_wheel": {
+   "url": "https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
+   "commit": "2344ab943fce7c879fb3d03380ac267b60ce225e",
+   "remote_redownloaded_sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
+  }
+ }
+}

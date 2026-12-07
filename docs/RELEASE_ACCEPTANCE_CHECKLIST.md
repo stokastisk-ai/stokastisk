@@ -1,7 +1,7 @@
 # Release acceptance checklist
 
 For promoting any candidate wheel to a published build. Promotion is an owner decision; nothing here promotes automatically.
-State on 2026-12-07 for candidate `0.1.0-7rc1`: rows 1-19 pass, row 20 is not started. "Build 3" results are historical and are not inherited by a changed attention kernel.
+State on 2026-12-07 for candidate `0.1.0-7rc1`: rows 1-19 pass; published as build 7, whose bytes differ from the tested `7rc1` only in `WHEEL` and `RECORD`. "Build 3" results are historical and are not inherited by a changed attention kernel.
 
 | # | Criterion | 7rc1 | Evidence |
 |---:|---|---|---|
@@ -24,7 +24,7 @@ State on 2026-12-07 for candidate `0.1.0-7rc1`: rows 1-19 pass, row 20 is not st
 | 17 | Installation introduces no dependency conflict | PASS (8 pre-existing Kaggle conflicts remain) | same |
 | 18 | Enigma Playground in TP=1 | PASS (2 verified jobs in 06, 7 in 07) | [2026-12-06 reruns](CANDIDATE_7RC1_EVIDENCE.md#2026-12-06-reruns-all-executed-layouts-pass) |
 | 19 | Independent live health check | PASS (TP=1, TP=2, PP=2) | [2026-12-06 reruns](CANDIDATE_7RC1_EVIDENCE.md#2026-12-06-reruns-all-executed-layouts-pass) |
-| 20 | Owner approves a new build tag, `RELEASE.json`, upload and index | NOT_STARTED | [../VERSION_POLICY.md](../VERSION_POLICY.md) |
+| 20 | Owner approves a new build tag, `RELEASE.json`, upload and index | PASS: published as build 7 on the owner's instruction (2026-12-08) | [../VERSION_POLICY.md](../VERSION_POLICY.md) |
 
-Rules: a CPU test, a compilation or a mock never satisfies a GPU row. Build 5 and its install command are not changed by a candidate.
+Rules: a CPU test, a compilation or a mock never satisfies a GPU row.
 Published files are never overwritten; the project version stays 0.1.0.

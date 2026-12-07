@@ -5,7 +5,7 @@
 | Item | Value |
 |---|---|
 | Project version | **0.1.0** (locked; `v0.1.0` tag and GitHub release unchanged) |
-| Current wheel | build tag **5** — `stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl`, 38,057,515 bytes, SHA256 `fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e` |
+| Current wheel | build tag **7** — `stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl`, 38,057,907 bytes, SHA256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4` |
 | Earlier builds | build tag 3 (SHA256 `72039ca4044e48fdf5edca8051dcb48b42fe61a69e07715fa8803e029581fe12`) is the build the Kaggle runs used; build 4 (`052156d7…`) corrected the compatibility reporting. Both are **withdrawn** and not install targets |
 | Bundled vLLM | 0.25.1, from the byte-pinned base wheel SHA256 `cc3bcafb6516791990ca302073ae153a08465d3df1e460d666e3ec09b4e98f5e` (natives compiled once for `sm_75`, CUDA 13.0) |
 | Runtime target | Python 3.13 · CUDA 13.0 · PyTorch 2.11.0+cu130 · Triton 3.6.0 · 2 × Tesla T4 (SM75) · FP16 · `TRITON_ATTN` only |
@@ -13,7 +13,10 @@
 
 **Verdict: production-ready for Kaggle 2 × Tesla T4, within the verified scope below.** "Verified scope" means: the models and modes in the table below, FP16, `max_model_len` 2048, and the features marked Kaggle-tested in the [feature matrix](guide/feature-matrix.md). Everything else is untested, experimental or unsupported and is labelled so.
 
-## Evidence — three separate classes
+## Build 7
+`0.1.0-7rc1`, which differs from build 7 only in the build tag and file manifest, ran on Kaggle 2 × T4 on 2026-12-06: Qwen2.5-0.5B and 3B in TP=1, TP=2/PP=1 and TP=1/PP=2, Qwen2.5-Coder-7B in TP=2/PP=1 and TP=1/PP=2 (FP16), and Gemma 3 1B IT (FP32) in all three layouts, with the OpenAI-compatible server, streaming, structured output (Qwen) and clean shutdown ([evidence](CANDIDATE_7RC1_EVIDENCE.md)). **Build 7's own bytes were not run on Kaggle.** Gemma 3 requires FP32.
+
+## Evidence for the earlier builds
 1. **Build 3, Kaggle acceptance (notebook 15, 2026-11-13).** installer 32/32, static 79/79, engine 44/44, parallel 23/23, server 21/21, summary 15/15, run on the acceptance wheel `b31588c9b5f0d5ae103903283c7cfc25a9d7ef6c00112c3d46bb7b9ee84b023a` with Qwen2.5-0.5B-Instruct. Raw reports and the executed notebook: `evidence/kaggle/2026-11-13-notebook-15-build3-acceptance/` (the two original ZIP archives are not in the repository; their SHA256 values are in `evidence/kaggle/evidence-manifest.json`). The published build-3 wheel differs from the acceptance wheel only in `METADATA`/`RECORD` (2,580 of 2,582 members byte-identical).
 2. **Build 3, end-user notebooks 16, 18, 19 (2026-11-13/14).** The published install, then inference. Python 3.13.16, PyTorch 2.11.0+cu130, CUDA 13.0, Triton 3.6.0, two Tesla T4 (SM75). Executed notebooks with outputs: `evidence/kaggle/`.
 3. **Builds 4 and 5, CPU only.** Independent wheel audit (21 checks), member-by-member delta (build 4 against build 3, build 5 against build 4, each while the earlier build was still published), reproducible rebuild, unit and documentation-consistency tests. **Neither build had been separately run on Kaggle when published** (later build-5 runs: [BUILD5_EVIDENCE.md](BUILD5_EVIDENCE.md)).
@@ -32,7 +35,7 @@ Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46
 **Evidence recorded after build 5 was published** (2026-12, build 5 on Kaggle, and the Gemma 3 status) is in [BUILD5_EVIDENCE.md](BUILD5_EVIDENCE.md). The wheel's own `check_model()` / `MODEL_EVIDENCE` cannot include it.
 
 ## Builds 4 and 5 — what changed and how they were verified
-**Build 5 (current)** = build 4 + one corrected error message. The `MissingDependencyError` text for missing server packages in `stokastisk/serving.py` told users to re-run a bundle installer that no longer exists; it now points to the pinned install command in `INSTALL.md`. Delta audit against build 4: 3 of 2,582 members differ (`serving.py`, `WHEEL`, `RECORD`); `serving.py` has an identical AST once string constants are blanked, so no code or control flow changed; all 2,517 `vllm/**` files, all 6 native binaries, `METADATA` and every dependency pin are byte-identical; a second build gave the identical SHA256. No CUDA binary was rebuilt. Archive: `evidence/release/build-5/`.
+**Build 5** = build 4 + one corrected error message. The `MissingDependencyError` text for missing server packages in `stokastisk/serving.py` told users to re-run a bundle installer that no longer exists; it now points to the pinned install command in `INSTALL.md`. Delta audit against build 4: 3 of 2,582 members differ (`serving.py`, `WHEEL`, `RECORD`); `serving.py` has an identical AST once string constants are blanked, so no code or control flow changed; all 2,517 `vllm/**` files, all 6 native binaries, `METADATA` and every dependency pin are byte-identical; a second build gave the identical SHA256. No CUDA binary was rebuilt. Archive: `evidence/release/build-5/`.
 
 **Build 4 (withdrawn)** — the compatibility-evidence correction over build 3:
 
@@ -53,7 +56,7 @@ Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46
 | B dependency integrity | met — four hash-pinned locks resolved against Kaggle's real inventory, 0 conflicts; the wheel pins all 19 new packages exactly; unchanged in build 4 |
 | C package integrity | met — tags, RECORD, byte-equality with the pinned vLLM wheel + documented transform, 0 Flash files / markers / bindings, natives unchanged, reproducible |
 | D delivery | met — wheels on the Hugging Face CDN, SHA256-pinned install command, optional PEP 503 index on GitHub Pages |
-| E Kaggle GPU verification | **met for build 3** (acceptance + notebooks 16/18/19); **inherited, not re-run, for builds 4 and 5** |
+| E Kaggle GPU verification | **met for the tested equivalent of build 7** (`7rc1`, 2026-12-06); build 7's own bytes not run |
 | F Documentation | met — [user guide](guide/index.md) (also <https://stokastisk-ai.github.io/stokastisk/docs/>), generated [feature matrix](guide/feature-matrix.md), maintainer notes here; tests fail on broken links, stale API reference, missing referenced files, or a document that contradicts the SDK's evidence |
 
 ## Feature labels (the authoritative table is the generated [feature matrix](guide/feature-matrix.md))
@@ -67,7 +70,7 @@ Lifecycle: after every engine in notebooks 18 and 19 both GPUs returned to 14.46
 | PP=2 | Kaggle-tested, **experimental** (also 3B and Coder-7B) |
 | `ReplicaPool` worker-failure recovery | CPU-tested with fake workers only |
 | Flash-free tree | Kaggle-tested (no Flash backend or library in any process) |
-| One-line install | Kaggle-tested for build 3 (notebooks 16, 18, 19); the build-5 install command was verified by downloading the published file and checking its hash, not by a Kaggle run |
+| One-line install | Kaggle-tested for build 3 (notebooks 16, 18, 19); the build-7 install command was verified by downloading the published file and checking its hash; build 7 itself was not run on Kaggle |
 | `models` extra (compressed-tensors, depyf, setproctitle) | Implemented, not exercised |
 | Prefix caching, chunked prefill, CUDA graphs, custom all-reduce, LoRA, multimodal, speculative decoding | **Unknown** — never run |
 | SageMaker `/ping`, `/invocations` | **Not exercised, not claimed** |

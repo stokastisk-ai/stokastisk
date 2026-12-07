@@ -9,6 +9,8 @@ import base64, csv, hashlib, io, json, pathlib, re, sys, zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/release")); sys.path.insert(0, str(ROOT / "sdk"))
 import t4_flash_free  # noqa: E402
+sys.path.insert(0, str(ROOT / "candidate"))
+import sm75_shmem_candidate as sm75  # noqa: E402
 from stokastisk import prohibited  # noqa: E402
 
 sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
@@ -43,11 +45,15 @@ def main(wheel, vllm_wheel, out):
     # transform reproduced
     vt = {n: vz.read(n) for n in vz.namelist() if n.startswith("vllm/") and not n.endswith("/") and "__pycache__" not in n}
     exp, rep = t4_flash_free.transform(dict(vt))
+    sm75_patched = int(re.search(r"Build: (\d+)", wh).group(1)) >= 7          # build 7 onwards: one extra, hash-guarded source patch (SM75 shared memory)
+    sm75_newly_changed = sm75_patched and exp[sm75.MEMBER] == vt[sm75.MEMBER]
+    if sm75_patched:
+        exp[sm75.MEMBER] = sm75.patch_source(exp[sm75.MEMBER])
     got = {n: z.read(n) for n in names if n.startswith("vllm/") and not n.endswith("/")}
     diff = sorted(n for n in set(exp) | set(got) if exp.get(n) != got.get(n))
-    chk("vllm/** equals (pinned wheel + the documented transform) byte for byte", not diff, diff[:5])
+    chk("vllm/** equals (pinned wheel + the documented transform" + (" + the SM75 attention patch" if sm75_patched else "") + ") byte for byte", not diff, diff[:5])
     unchanged = sum(1 for n in vt if n in got and got[n] == vt[n])
-    chk("everything the transform did not touch is byte-identical to the pinned wheel", unchanged == len(vt) - len(rep["removed"]) - len({x["file"] for x in rep["rewritten"]}) - len(rep["patched"]) + len({x["file"] for x in rep["rewritten"]} & {x["path"] for x in rep["patched"]}), f"{unchanged} identical of {len(vt)}")
+    chk("everything the transform did not touch is byte-identical to the pinned wheel", unchanged == len(vt) - len(rep["removed"]) - len({x["file"] for x in rep["rewritten"]}) - len(rep["patched"]) + len({x["file"] for x in rep["rewritten"]} & {x["path"] for x in rep["patched"]}) - int(sm75_newly_changed), f"{unchanged} identical of {len(vt)}")
     # dependency metadata
     reqs = [l.split(":", 1)[1].strip() for l in meta.splitlines() if l.startswith("Requires-Dist:") and "extra ==" not in l]
     roots = []

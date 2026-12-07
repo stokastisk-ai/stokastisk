@@ -106,8 +106,13 @@ def content_digest(wheel: str | Path) -> str:
     return sha256("\n".join(lines).encode())
 
 
-def build(base: str | Path, out_dir: str | Path) -> dict:
-    base, out = Path(base), Path(out_dir) / CANDIDATE_NAME
+def wheel_name_for(build_tag: str) -> str:
+    return f"stokastisk-0.1.0-{build_tag}-cp313-cp313-linux_x86_64.whl"
+
+
+def build(base: str | Path, out_dir: str | Path, build_tag: str = BUILD_TAG) -> dict:
+    """``build_tag`` changes only the file name, ``WHEEL`` and ``RECORD``: "7rc1" is the candidate that ran on Kaggle, "7" the published build."""
+    base, out = Path(base), Path(out_dir) / wheel_name_for(build_tag)
     data = base.read_bytes()
     if len(data) != BASE_SIZE or sha256(data) != BASE_SHA256:
         raise ValueError(f"{base.name} is not the published build 5 ({len(data)} bytes, sha256 {sha256(data)})")
@@ -119,7 +124,7 @@ def build(base: str | Path, out_dir: str | Path) -> dict:
         meta = src.read(wheel_name).decode()
         if meta.count("Build: 5\n") != 1:
             raise ValueError("unexpected WHEEL build tag")
-        changed[wheel_name] = meta.replace("Build: 5\n", f"Build: {BUILD_TAG}\n").encode()
+        changed[wheel_name] = meta.replace("Build: 5\n", f"Build: {build_tag}\n").encode()
         rows, seen = [], set()
         for line in src.read(record_name).decode().splitlines():
             name = line.rsplit(",", 2)[0]
@@ -144,7 +149,8 @@ def build(base: str | Path, out_dir: str | Path) -> dict:
     if differs != sorted(changed):
         raise ValueError(f"unexpected delta: {differs}")
     result = out.read_bytes()
-    return {"path": str(out), "filename": out.name, "build_tag": BUILD_TAG, "status": "experimental candidate; not published, not GPU-accepted",
+    return {"path": str(out), "filename": out.name, "build_tag": build_tag,
+            "status": "experimental candidate" if build_tag == BUILD_TAG else f"build {build_tag}: these bytes were not themselves run on a GPU",
             "size": len(result), "sha256": sha256(result), "content_digest": content_digest(out), "changed_members": differs,
             "base": {"filename": BASE_NAME, "sha256": BASE_SHA256}, "patched_member": {"path": MEMBER, "before": ORIGINAL_MEMBER_SHA256,
                                                                                        "after": PATCHED_MEMBER_SHA256}}

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 - build 7: SM75 attention fits the T4 for Gemma 3 (project version 0.1.0 unchanged)
+
+Build 5 plus one change to vLLM's unified Triton attention so that global FP32 attention with head size 256 uses 49,152 instead of 81,920 bytes of shared memory on a Tesla T4. No CUDA binary was rebuilt. `stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl`, 38,057,907 bytes, SHA-256 `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4`. It differs only in the build tag and file manifest from the candidate `7rc1` that passed Qwen2.5 (FP16) and Gemma 3 1B IT (FP32) on 2×T4 on 2026-12-06; build 7's own bytes were not run on Kaggle. Build 5 is withdrawn as an install target and the package index lists build 7 only.
+
 **Unreleased, 2026-12-07 (evidence only):** the stepped notebooks 05-07 ran on 2×T4 on 2026-12-06. On candidate `0.1.0-7rc1`, Qwen2.5-0.5B, 3B and Coder-7B passed in FP16 (8 cases; Coder-7B TP=1 does not fit one T4), and Gemma 3 1B IT passed in FP32 as TP=1, TP=2 and PP=2 with Enigma Playground jobs and live health in each layout. This supersedes the TP=2 / PP=2 FAIL records below. Build 5 stays the only released wheel ([docs/CANDIDATE_7RC1_EVIDENCE.md](docs/CANDIDATE_7RC1_EVIDENCE.md)).
 
 **Unreleased, 2026-12-06 (notebooks and evidence only):** first runs of notebooks 05-07. Gemma 3 TP=1 with Playground and live health PASSED; Qwen2.5-0.5B TP=1 PASSED; TP=2 / PP=2 serving was recorded FAIL by a defect in Enigma's rank check ([enigma#16](https://github.com/stokastisk-ai/enigma/pull/16)). Notebooks 05-07 now run TP=1, TP=2 and PP=2 as separate steps with nothing to edit; the new versions have not run on a GPU ([docs/CANDIDATE_7RC1_EVIDENCE.md](docs/CANDIDATE_7RC1_EVIDENCE.md)).
