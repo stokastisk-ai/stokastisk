@@ -1,12 +1,33 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2. Configuration · Stokastisk 0.1.0</title><link rel="stylesheet" href="style.css"></head><body><div class="wrap"><nav><h1>Stokastisk</h1><div class="v">0.1.0 · Kaggle 2 × T4 · Python 3.13</div><a class="" href="index.html">Overview</a><a class="" href="getting-started.html">1. Getting started</a><a class="cur" href="configuration.html">2. Configuration</a><a class="" href="engine.html">3. The LLM engine</a><a class="" href="structured-output.html">4. Structured output</a><a class="" href="server.html">5. OpenAI-compatible server</a><a class="" href="multi-gpu.html">6. Using both GPUs</a><a class="" href="diagnostics.html">7. Checks and diagnostics</a><a class="" href="feature-matrix.html">   Feature matrix</a><a class="" href="errors.html">8. Errors</a><a class="" href="advanced.html">9. Advanced modules</a><a class="" href="troubleshooting.html">10. Troubleshooting</a><a class="" href="api-reference.html">API reference</a><div class="ext"><a href="https://github.com/stokastisk-ai/stokastisk">GitHub</a><a href="https://huggingface.co/waqasm86/stokastisk">Hugging Face</a><a href="../">Package index</a></div></nav><main><h1>2. Configuration</h1>
-<p><code>StokastiskConfig</code> is a validated dataclass. Invalid values raise <code>ConfigurationError</code> at construction, before any GPU work.</p>
-<div class="hl"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">stokastisk</span><span class="w"> </span><span class="kn">import</span> <span class="n">StokastiskConfig</span>
-
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">tensor_parallel_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">strategy</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">world_size</span><span class="p">)</span>      <span class="c1"># tensor_parallel 2</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cfg</span><span class="o">.</span><span class="n">as_dict</span><span class="p">())</span>
-</pre></div>
-<h2>Fields</h2>
+<p><code>StokastiskConfig</code> is a validated dataclass.</p>
+<h2>Four kinds of value on this page</h2>
+<table>
+<thead>
+<tr>
+  <th>Kind</th>
+  <th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>SDK default</strong></td>
+  <td>what <code>StokastiskConfig()</code> uses when you set nothing. A default is not evidence that a model runs with it.</td>
+</tr>
+<tr>
+  <td><strong>Verified</strong></td>
+  <td>executed on Kaggle 2 × T4 for the named model, on <code>0.1.0-7rc1</code> (the runtime equivalent of build 7; the build 7 file itself was not run on a GPU).</td>
+</tr>
+<tr>
+  <td><strong>Experimental</strong></td>
+  <td>PP=2 and replica parallelism.</td>
+</tr>
+<tr>
+  <td><strong>Unsupported</strong></td>
+  <td>bfloat16, any attention backend except <code>TRITON_ATTN</code>, <code>structured_output_backend=&quot;auto&quot;</code>, TP × PP above 2.</td>
+</tr>
+</tbody>
+</table>
+<h2>Fields and SDK defaults</h2>
 <table>
 <thead>
 <tr>
@@ -24,22 +45,22 @@
 <tr>
   <td><code>pipeline_parallel_size</code></td>
   <td><code>1</code></td>
-  <td>1 or 2. PP=2 puts half the layers on each GPU. <strong>Experimental.</strong></td>
+  <td>1 or 2. PP=2 puts part of the layers on each GPU. <strong>Experimental.</strong></td>
 </tr>
 <tr>
   <td><code>execution_strategy</code></td>
   <td><code>None</code></td>
-  <td><code>single_gpu</code>, <code>tensor_parallel</code>, <code>pipeline_parallel</code>, <code>replica_parallel</code>, <code>auto</code>. <code>None</code> is inferred from TP/PP. <code>auto</code> only works with <code>recommend_parallelism</code>.</td>
+  <td><code>single_gpu</code>, <code>tensor_parallel</code>, <code>pipeline_parallel</code>, <code>replica_parallel</code>, <code>auto</code>. <code>None</code> is inferred from TP and PP.</td>
 </tr>
 <tr>
   <td><code>replica_devices</code></td>
   <td><code>None</code></td>
-  <td>GPU indices for <code>replica_parallel</code> (set by <code>ReplicaPool</code>).</td>
+  <td>GPU indices, only with <code>replica_parallel</code>.</td>
 </tr>
 <tr>
   <td><code>dtype</code></td>
   <td><code>&quot;half&quot;</code></td>
-  <td>FP16. bfloat16 is refused (T4 has no bf16).</td>
+  <td>FP16 (same as <code>&quot;float16&quot;</code>). Gemma 3 needs <code>&quot;float32&quot;</code>. bfloat16 is refused.</td>
 </tr>
 <tr>
   <td><code>kv_cache_dtype</code></td>
@@ -49,41 +70,115 @@
 <tr>
   <td><code>attention_backend</code></td>
   <td><code>&quot;TRITON_ATTN&quot;</code></td>
-  <td>The only allowed value. Any Flash-style name raises.</td>
+  <td>The only allowed value.</td>
 </tr>
 <tr>
   <td><code>enforce_eager</code></td>
   <td><code>True</code></td>
-  <td>No CUDA graphs / <code>torch.compile</code>.</td>
+  <td>No CUDA graphs or <code>torch.compile</code>.</td>
 </tr>
 <tr>
   <td><code>disable_custom_all_reduce</code></td>
   <td><code>True</code></td>
-  <td>Custom all-reduce needs peer access, which varies between Kaggle VMs.</td>
+  <td>Custom all-reduce needs CUDA peer access, which varies between Kaggle VMs.</td>
 </tr>
 <tr>
   <td><code>gpu_memory_utilization</code></td>
   <td><code>0.88</code></td>
-  <td>Fraction of each GPU vLLM may use, within 0.1–0.98.</td>
+  <td>Fraction of each GPU vLLM may use (0.1 to 0.98).</td>
 </tr>
 <tr>
   <td><code>max_model_len</code></td>
   <td><code>4096</code></td>
-  <td>Context length, <code>None</code> or an int ≥ 16. Lower it to save KV-cache memory.</td>
+  <td><code>None</code> or an integer of at least 16.</td>
 </tr>
 <tr>
   <td><code>structured_output_backend</code></td>
   <td><code>&quot;xgrammar&quot;</code></td>
-  <td>Pinned. <code>&quot;auto&quot;</code> is refused because it silently falls back between backends.</td>
+  <td>Pinned.</td>
 </tr>
 <tr>
-  <td><code>apply_nccl_env</code> / <code>nccl_env</code></td>
-  <td><code>True</code> / see below</td>
+  <td><code>apply_nccl_env</code>, <code>nccl_env</code></td>
+  <td><code>True</code>, see below</td>
   <td>NCCL settings that do not rely on peer access.</td>
 </tr>
 </tbody>
 </table>
-<p>Combinations are checked: <code>TP × PP</code> may not exceed 2; <code>single_gpu</code> needs TP=1/PP=1; <code>tensor_parallel</code> needs TP=2; <code>pipeline_parallel</code> needs PP=2. Violations raise <code>UnsupportedParallelismError</code>.</p>
+<p><strong>The 4096 default does not mean every model works at 4096.</strong> All recorded runs used <code>max_model_len=2048</code>. Other lengths are unverified.</p>
+<p><strong>Why no bfloat16:</strong> the Tesla T4 (compute capability 7.5) has no native BF16 support, so the SDK refuses it before the engine starts. A checkpoint stored as BF16 is loaded in FP16 (Qwen2.5) or FP32 (Gemma 3). vLLM refuses FP16 for Gemma 3, so FP32 is the only recorded path.</p>
+<h2>Strategy, parallel sizes and replicas</h2>
+<ul>
+<li><code>tensor_parallel_size</code> and <code>pipeline_parallel_size</code> decide how <strong>one engine</strong> is split. Their product may not exceed 2.</li>
+<li><code>execution_strategy</code> names the layout. Left at <code>None</code> it is inferred. If set, it must match the sizes: <code>single_gpu</code> is TP=1 and PP=1, <code>tensor_parallel</code> is TP=2, <code>pipeline_parallel</code> is PP=2. <code>auto</code> only produces a recommendation; <code>LLM</code> and <code>ServerProcess</code> refuse it.</li>
+<li><code>replica_parallel</code> runs one TP=1 engine per GPU in <code>replica_devices</code>, through <code>stokastisk.parallel.ReplicaPool</code>. <code>ServerProcess</code> refuses it.</li>
+</ul>
+<p>Stokastisk does not choose a model configuration or allocate GPUs for you. See <a href="multi-gpu.html">Parallelism</a>.</p>
+<h2>Verified model configurations</h2>
+<p>Copy the block for your model, then pick one layout. All use eager execution, <code>TRITON_ATTN</code> and xgrammar.</p>
+<div class="hl"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">stokastisk</span><span class="w"> </span><span class="kn">import</span> <span class="n">StokastiskConfig</span>
+
+<span class="n">LAYOUTS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"TP1"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"TP2"</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"PP2"</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)}</span>   <span class="c1"># PP2 is experimental</span>
+<span class="n">tp</span><span class="p">,</span> <span class="n">pp</span> <span class="o">=</span> <span class="n">LAYOUTS</span><span class="p">[</span><span class="s2">"TP1"</span><span class="p">]</span>
+
+<span class="c1"># Qwen/Qwen2.5-0.5B-Instruct (revision 7ae557604adf67be50417f59c2c2f167def9a775)   TP1, TP2, PP2</span>
+<span class="c1"># Qwen/Qwen2.5-3B-Instruct   (revision aa8e72537993ba99e69dfaafa59ed015b17504d1)   TP1, TP2, PP2</span>
+<span class="c1"># Qwen/Qwen2.5-Coder-7B-Instruct (revision c03e6d358207e414f1eca0bb1891e29f1db0e242)   TP2, PP2 only: TP1 does not fit</span>
+<span class="n">qwen</span> <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">tensor_parallel_size</span><span class="o">=</span><span class="n">tp</span><span class="p">,</span> <span class="n">pipeline_parallel_size</span><span class="o">=</span><span class="n">pp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float16"</span><span class="p">,</span>
+                        <span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="n">gpu_memory_utilization</span><span class="o">=</span><span class="mf">0.88</span><span class="p">)</span>
+</pre></div>
+<div class="hl"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">stokastisk</span><span class="w"> </span><span class="kn">import</span> <span class="n">StokastiskConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">stokastisk.serving</span><span class="w"> </span><span class="kn">import</span> <span class="n">ServerProcess</span>
+
+<span class="c1"># google/gemma-3-1b-it (revision dcc83ea841ab6100d6b47a070329e1ba4cf78752)   TP1, TP2, PP2</span>
+<span class="n">tp</span><span class="p">,</span> <span class="n">pp</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                      <span class="c1"># or (2, 1), or (1, 2) experimental</span>
+<span class="n">gemma</span> <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">tensor_parallel_size</span><span class="o">=</span><span class="n">tp</span><span class="p">,</span> <span class="n">pipeline_parallel_size</span><span class="o">=</span><span class="n">pp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"float32"</span><span class="p">,</span>
+                         <span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span> <span class="n">gpu_memory_utilization</span><span class="o">=</span><span class="mf">0.65</span><span class="p">)</span>
+<span class="n">server</span> <span class="o">=</span> <span class="n">ServerProcess</span><span class="p">(</span><span class="s2">"google/gemma-3-1b-it"</span><span class="p">,</span> <span class="n">gemma</span><span class="p">,</span> <span class="n">extra_args</span><span class="o">=</span><span class="p">(</span><span class="s2">"--max-num-seqs"</span><span class="p">,</span> <span class="s2">"8"</span><span class="p">))</span>
+</pre></div>
+<p>Gemma 3 needs its licence accepted on Hugging Face and an <code>HF_TOKEN</code>. The recorded runs downloaded the pinned revision with <code>huggingface_hub.snapshot_download</code> and passed that directory to <code>ServerProcess</code> with <code>served_model_name</code> set to the model id.</p>
+<h3>GPU memory seen in those runs</h3>
+<table>
+<thead>
+<tr>
+  <th>Model</th>
+  <th style="text-align:right"><code>gpu_memory_utilization</code></th>
+  <th>Memory used per GPU</th>
+  <th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Qwen2.5 (all three)</td>
+  <td style="text-align:right">0.88</td>
+  <td>about 12.9 to 13.6 GiB of 15, mostly vLLM's reservation</td>
+  <td>Coder-7B does not fit one T4</td>
+</tr>
+<tr>
+  <td>Gemma 3 1B IT, FP32</td>
+  <td style="text-align:right">0.65</td>
+  <td>about 9.5 to 9.7 GiB peak</td>
+  <td>structured output not tested</td>
+</tr>
+</tbody>
+</table>
+<h2>Conservative recommendations</h2>
+<p>These are advice, not extra evidence: use TP=1 when the model fits one T4 (two GPUs were slower for the small models); keep <code>max_model_len=2048</code>; keep the NCCL defaults; start from the verified block for your model.</p>
+<h2>Where values come from</h2>
+<ol>
+<li>A <code>config=</code> object you pass is used as is. <code>STOKASTISK_*</code> variables are then <strong>not</strong> read.</li>
+<li>Without <code>config=</code>, <code>LLM</code> and <code>ServerProcess</code> call <code>StokastiskConfig.from_env()</code>: defaults overridden by <code>STOKASTISK_*</code>.</li>
+<li>Extra keyword arguments to <code>LLM</code> override the config, except the attention and structured-output backend policy.</li>
+</ol>
+<p><code>from_env()</code> reads: <code>STOKASTISK_TENSOR_PARALLEL_SIZE</code>, <code>STOKASTISK_PIPELINE_PARALLEL_SIZE</code>, <code>STOKASTISK_EXECUTION_STRATEGY</code>, <code>STOKASTISK_GPU_MEMORY_UTILIZATION</code>, <code>STOKASTISK_MAX_MODEL_LEN</code>, <code>STOKASTISK_DTYPE</code>, <code>STOKASTISK_ATTENTION_BACKEND</code>, <code>STOKASTISK_STRUCTURED_OUTPUT_BACKEND</code>, <code>STOKASTISK_ENFORCE_EAGER</code>, <code>STOKASTISK_DISABLE_CUSTOM_ALL_REDUCE</code>. It does not read <code>kv_cache_dtype</code>, <code>replica_devices</code> or the NCCL fields. Booleans accept <code>1/true/yes/on</code> and <code>0/false/no/off</code>.</p>
+<h2>Process environment: <code>apply_environment()</code></h2>
+<p>It sets these only where you have not already set them:</p>
+<ul>
+<li>NCCL (when <code>apply_nccl_env</code>): <code>NCCL_P2P_DISABLE=1</code>, <code>NCCL_IB_DISABLE=1</code>, <code>NCCL_CUMEM_ENABLE=0</code></li>
+<li><code>VLLM_USE_FLASHINFER_SAMPLER=0</code>, <code>VLLM_ALLREDUCE_USE_FLASHINFER=0</code></li>
+<li><code>OMP_NUM_THREADS</code>, <code>MKL_NUM_THREADS</code>, <code>OPENBLAS_NUM_THREADS</code>, <code>NUMEXPR_NUM_THREADS</code>: the CPU budget (at most 4) divided by <code>tensor_parallel_size × pipeline_parallel_size</code></li>
+</ul>
+<p><strong>Return value:</strong> a dict of the <strong>NCCL variables it newly set</strong>, and only those. The FlashInfer and thread variables are not listed; the dict is empty if you had already set the NCCL ones or <code>apply_nccl_env=False</code>.</p>
+<p><strong>Existing values win.</strong> A variable already in your environment is never overwritten, so a leftover value changes the tested setup silently. For example <code>NCCL_P2P_DISABLE=0</code> makes NCCL rely on peer access, which not every Kaggle VM has, and <code>VLLM_USE_FLASHINFER_SAMPLER=1</code> asks for FlashInfer, which this wheel does not ship. Unset such variables before starting, or restart the session. <code>ServerProcess</code> gives its child process the same NCCL and FlashInfer defaults under the same rule (not the thread variables).</p>
 <h2>Properties and methods</h2>
 <table>
 <thead>
@@ -107,7 +202,7 @@
 </tr>
 <tr>
   <td><code>validate()</code></td>
-  <td>re-checks the object (raises on error)</td>
+  <td>re-checks the object and raises on error</td>
 </tr>
 <tr>
   <td><code>as_dict()</code></td>
@@ -118,33 +213,11 @@
   <td>the keyword arguments handed to the engine</td>
 </tr>
 <tr>
-  <td><code>apply_environment()</code></td>
-  <td>exports NCCL, thread-count and FlashInfer-off variables; <strong>never overrides</strong> a variable you already set; returns what it set</td>
-</tr>
-<tr>
   <td><code>StokastiskConfig.from_env(prefix=&quot;STOKASTISK_&quot;)</code></td>
   <td>builds a config from environment variables</td>
 </tr>
 </tbody>
 </table>
-<h2>Environment variables</h2>
-<p><code>from_env()</code> reads (all optional):</p>
-<p><code>STOKASTISK_TENSOR_PARALLEL_SIZE</code>, <code>STOKASTISK_PIPELINE_PARALLEL_SIZE</code>, <code>STOKASTISK_EXECUTION_STRATEGY</code>, <code>STOKASTISK_GPU_MEMORY_UTILIZATION</code>, <code>STOKASTISK_MAX_MODEL_LEN</code>, <code>STOKASTISK_DTYPE</code>, <code>STOKASTISK_ATTENTION_BACKEND</code>, <code>STOKASTISK_STRUCTURED_OUTPUT_BACKEND</code>, <code>STOKASTISK_ENFORCE_EAGER</code>, <code>STOKASTISK_DISABLE_CUSTOM_ALL_REDUCE</code>.</p>
-<p>Booleans accept <code>1/true/yes/on</code> and <code>0/false/no/off</code>. <code>LLM(model)</code> without a <code>config=</code> uses <code>from_env()</code>.</p>
-<div class="hl"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"STOKASTISK_MAX_MODEL_LEN"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"2048"</span>
-<span class="n">cfg</span> <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="o">.</span><span class="n">from_env</span><span class="p">()</span>
-</pre></div>
-<h2>What <code>apply_environment()</code> sets</h2>
-<ul>
-<li>NCCL: <code>NCCL_P2P_DISABLE=1</code>, <code>NCCL_IB_DISABLE=1</code>, <code>NCCL_CUMEM_ENABLE=0</code></li>
-<li><code>VLLM_USE_FLASHINFER_SAMPLER=0</code>, <code>VLLM_ALLREDUCE_USE_FLASHINFER=0</code></li>
-<li><code>OMP_NUM_THREADS</code>, <code>MKL_NUM_THREADS</code>, <code>OPENBLAS_NUM_THREADS</code>, <code>NUMEXPR_NUM_THREADS</code> = 4 CPU cores ÷ <code>world_size</code></li>
-</ul>
-<h2>Presets</h2>
-<div class="hl"><pre><span></span><span class="n">one_gpu</span>  <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span>                              <span class="c1"># small model</span>
-<span class="n">two_gpu</span>  <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">tensor_parallel_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span>      <span class="c1"># 7B</span>
-<span class="n">pipeline</span> <span class="o">=</span> <span class="n">StokastiskConfig</span><span class="p">(</span><span class="n">pipeline_parallel_size</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">max_model_len</span><span class="o">=</span><span class="mi">2048</span><span class="p">)</span>    <span class="c1"># experimental</span>
-</pre></div>
-<p>Next: <a href="engine.html">The LLM engine</a>.</p>
+<p>Invalid values raise <code>ConfigurationError</code>, and impossible layouts <code>UnsupportedParallelismError</code>, before any GPU work.</p>
+<p>Model-by-model verdicts: the <a href="https://stokastisk-ai.github.io/models/">compatibility matrix</a>. Next: <a href="engine.html">The LLM engine</a>.</p>
 <footer>Stokastisk 0.1.0 · Apache-2.0 · <a href="https://github.com/stokastisk-ai/stokastisk/blob/main/docs/guide/configuration.md">edit this page on GitHub</a></footer></main></div></body></html>

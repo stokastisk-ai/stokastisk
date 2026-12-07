@@ -17,7 +17,7 @@
 </tr>
 <tr>
   <td>pip wants to change torch / transformers</td>
-  <td>should never happen; report it with the full <code>pip install</code> log</td>
+  <td>not seen in the recorded runs; stop and compare your image with the build target (Python 3.13, torch 2.11.0+cu130, CUDA 13.0, Triton 3.6.0)</td>
 </tr>
 <tr>
   <td>Engine start fails, no GPU</td>
@@ -57,7 +57,7 @@
 </tr>
 <tr>
   <td><code>UNKNOWN_REQUIRES_EVIDENCE</code> from <code>check_model</code></td>
-  <td>that exact model id was never run on Kaggle (or its architecture could not be determined: pass <code>architectures=[...]</code>). It is not an error — see <a href="diagnostics.html">Checks</a></td>
+  <td>that exact model id is not in the wheel's registry, which records only build 3 runs (or its architecture could not be determined: pass <code>architectures=[...]</code>). It is not an error — see <a href="diagnostics.html">Checks</a></td>
 </tr>
 <tr>
   <td><code>Process manager: force killing remaining processes</code> at shutdown</td>
