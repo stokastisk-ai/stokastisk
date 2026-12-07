@@ -2,6 +2,7 @@
 
 CPU only. Nothing here is GPU evidence. The wheel tests run when STOKASTISK_BUILD5_WHEEL (or dist/ref/<name>) points at the published file."""
 import importlib.util
+import json
 import os
 import zipfile
 from enum import IntEnum
@@ -65,8 +66,7 @@ def test_the_patch_refuses_any_other_source_and_any_other_wheel(tmp_path):
 
 
 def test_base_identity_matches_the_release_record():
-    import json
-    w = json.loads((ROOT / "RELEASE.json").read_text())["builds"]["5"]
+    w = json.loads((ROOT / "RELEASE.json").read_text())["base_build5_wheel"]
     assert (w["filename"], w["size"], w["sha256"]) == (cand.BASE_NAME, cand.BASE_SIZE, cand.BASE_SHA256)
 
 
@@ -84,3 +84,13 @@ def test_candidate_changes_exactly_three_members_and_is_reproducible(tmp_path):
     assert BUILD5.read_bytes() == before
     with pytest.raises(ValueError, match="nothing is overwritten"):
         cand.build(BUILD5, tmp_path / "a")
+
+
+@needs_wheel
+def test_build_7_is_the_candidate_with_only_the_build_tag_changed_and_matches_release_json(tmp_path):
+    rc, b7 = cand.build(BUILD5, tmp_path / "rc"), cand.build(BUILD5, tmp_path / "b7", build_tag="7")
+    w = json.loads((ROOT / "RELEASE.json").read_text())["builds"]["7"]
+    assert (b7["filename"], b7["size"], b7["sha256"]) == (w["filename"], w["size"], w["sha256"])
+    with zipfile.ZipFile(rc["path"]) as a, zipfile.ZipFile(b7["path"]) as b:
+        assert a.namelist() == b.namelist()
+        assert sorted(n for n in a.namelist() if a.read(n) != b.read(n)) == [f"{cand.DIST_INFO}/RECORD", f"{cand.DIST_INFO}/WHEEL"]

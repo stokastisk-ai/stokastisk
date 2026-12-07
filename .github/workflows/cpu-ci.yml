@@ -42,18 +42,18 @@ jobs:
           git diff --exit-code evidence/kaggle/evidence-manifest.json
   # ---------------------------------------------------------------------------------------------------------------------------------------------------
   # Three separate questions, three strict jobs (none is skipped or soft):
-  #   release-integrity      the PUBLISHED build-5 file is exactly the bytes RELEASE.json and its archived release manifest record
-  #   release-reproduction   rebuilding build 5 from its RECORDED source commit (evidence/release/build-5/release-manifest.json) yields those exact bytes
-  # Build 5 is the ONLY supported artifact. candidate/ is an experimental, unpublished derivative of it (job candidate-sm75). The release source (sdk/) must stay
-  # byte-identical to build 5's recorded source.
-  # Previously one job rebuilt "build 5" from whatever source was checked out, so any SDK change necessarily failed it.
+  #   release-integrity      the PUBLISHED build-7 file is exactly the bytes RELEASE.json and its archived release manifest record
+  #   release-reproduction   rebuilding build 5 from its RECORDED source commit and applying the SM75 patch yields the published build 7
+  #   candidate-sm75         the patched attention compiles within 64 KiB for sm_75 and matches a CPU reference
+  # Build 7 is the ONLY supported artifact. Build 5 is its build input (RELEASE.json base_build5_wheel, a pinned Hugging Face revision).
+  # The release source (sdk/) must stay byte-identical to build 5's recorded source.
   release-integrity:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Published build 5 and the pinned vLLM input match RELEASE.json and the archived build-5 manifest (hash and size)
+      - name: Published build 7 and the pinned vLLM input match RELEASE.json and the archived build-7 manifest (hash and size)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -61,16 +61,16 @@ jobs:
           gh release download v0.1.0 -R ${{ github.repository }} -p 'vllm-0.25.1-cp38-abi3-linux_x86_64.whl' -D inputs
           python3 - <<'PY'
           import hashlib, json, pathlib, urllib.request
-          rel = json.load(open("RELEASE.json")); man = json.load(open("evidence/release/build-5/release-manifest.json"))
-          w = rel["builds"]["5"]
-          assert rel["current_build"] == 5 and man["build_tag"] == "5"
+          rel = json.load(open("RELEASE.json")); man = json.load(open("evidence/release/build-7/release-manifest.json"))
+          w = rel["builds"]["7"]
+          assert rel["current_build"] == 7 and man["build_tag"] == "7"
           assert (w["filename"], w["sha256"], w["size"]) == (man["wheel"]["filename"], man["wheel"]["sha256"], man["wheel"]["size"]), "RELEASE.json disagrees with the archived manifest"
           v = pathlib.Path("inputs/vllm-0.25.1-cp38-abi3-linux_x86_64.whl")
           assert hashlib.sha256(v.read_bytes()).hexdigest() == rel["base_vllm_wheel"]["sha256"] == man["base_vllm_wheel"]["sha256"]
           dst = pathlib.Path("dist/ref") / w["filename"]; urllib.request.urlretrieve(w["url"], dst)
           got = hashlib.sha256(dst.read_bytes()).hexdigest()
           assert got == w["sha256"] and dst.stat().st_size == w["size"], (got, dst.stat().st_size)
-          print("published build 5 verified:", got, dst.stat().st_size, "bytes")
+          print("published build 7 verified:", got, dst.stat().st_size, "bytes")
           PY
 
   release-reproduction:
@@ -100,7 +100,7 @@ jobs:
           gh release download v0.1.0 -R ${{ github.repository }} -p 'vllm-0.25.1-cp38-abi3-linux_x86_64.whl' -D "$RUNNER_TEMP/build5-src/inputs"
           python3 - <<'PY'
           import hashlib, json, os, pathlib, urllib.request
-          rel = json.load(open("RELEASE.json")); w = rel["builds"]["5"]
+          rel = json.load(open("RELEASE.json")); w = rel["base_build5_wheel"]
           v = pathlib.Path(os.environ["RUNNER_TEMP"]) / "build5-src/inputs/vllm-0.25.1-cp38-abi3-linux_x86_64.whl"
           assert hashlib.sha256(v.read_bytes()).hexdigest() == rel["base_vllm_wheel"]["sha256"]
           dst = pathlib.Path("dist/ref") / w["filename"]; urllib.request.urlretrieve(w["url"], dst)
@@ -114,7 +114,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, zipfile
-          rel = json.load(open("RELEASE.json")); w = rel["builds"]["5"]
+          rel = json.load(open("RELEASE.json")); w = rel["base_build5_wheel"]
           pub = zipfile.ZipFile("dist/ref/" + w["filename"]); new = zipfile.ZipFile("dist/wheel-build5/" + w["filename"])
           assert sorted(pub.namelist()) == sorted(new.namelist())
           diff = [n for n in pub.namelist() if pub.read(n) != new.read(n)]
@@ -123,8 +123,12 @@ jobs:
           assert got == w["sha256"], ("rebuilt bytes differ from the published file", got)
           print("all", len(pub.namelist()), "members identical; rebuilt sha256", got, "== published")
           PY
+      - name: Apply the SM75 patch to the rebuilt build 5; the result is byte-for-byte the published build 7
+        run: |
+          python scripts/release/build_sm75_wheel.py dist/wheel-build5/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl dist/wheel-build7
+          python3 -c 'import hashlib, json; w = json.load(open("RELEASE.json"))["builds"]["7"]; got = hashlib.sha256(open("dist/wheel-build7/" + w["filename"], "rb").read()).hexdigest(); assert got == w["sha256"], got; print("build 7 reproduced:", got)'
 
-  # The experimental SM75 candidate: derived from the published build 5, compiled for sm_75 and interpreted on the CPU. No GPU is used; this is not GPU evidence.
+  # The SM75 patch: applied to build 5, compiled for sm_75 and interpreted on the CPU. No GPU is used; this is not GPU evidence.
   candidate-sm75:
     runs-on: ubuntu-24.04
     steps:
@@ -136,11 +140,11 @@ jobs:
           python-version: "3.13"
       - run: python -m pip install "torch==2.11.0+cpu" --index-url https://download.pytorch.org/whl/cpu
       - run: python -m pip install "triton==3.6.0" numpy pytest
-      - name: Published build 5 (hash-checked)
+      - name: Build 5, the build input (hash-checked)
         run: |
           python3 - <<'PY'
           import hashlib, json, pathlib, urllib.request
-          w = json.load(open("RELEASE.json"))["builds"]["5"]
+          w = json.load(open("RELEASE.json"))["base_build5_wheel"]
           dst = pathlib.Path("dist/ref") / w["filename"]; dst.parent.mkdir(parents=True)
           urllib.request.urlretrieve(w["url"], dst)
           assert hashlib.sha256(dst.read_bytes()).hexdigest() == w["sha256"]

@@ -1,8 +1,8 @@
 # Experimental candidate `0.1.0-7rc1`: SM75 FP32 head-256 attention
 
-**Status: experimental; not published, not supported.** First run on 2×T4 on 2026-12-04: kernel check and Gemma 3 1B IT in TP=1, TP=2 and
-PP=2 passed in FP32 ([evidence](../docs/CANDIDATE_7RC1_EVIDENCE.md)); Qwen regression is still open
-([checklist](../docs/RELEASE_ACCEPTANCE_CHECKLIST.md)). Build 5 stays the only released artifact and is never modified.
+**Status: published as build 7** (`scripts/release/build_sm75_wheel.py`), which differs from the tested `7rc1` only in `WHEEL` and `RECORD`.
+Kaggle results of `7rc1`: [evidence](../docs/CANDIDATE_7RC1_EVIDENCE.md), [checklist](../docs/RELEASE_ACCEPTANCE_CHECKLIST.md). This directory holds the patch itself
+and the kernel checker.
 
 ## Failure it addresses
 
@@ -40,8 +40,3 @@ The builder is standard library only. It accepts only the exact published build 
 (hash-guarded before and after), `WHEEL` (`Build: 7rc1`) and `RECORD`, and refuses to overwrite. No native binary is rebuilt: the change
 is Python source that Triton compiles at run time, so the ABI and every binary and dependency pin are build 5's. Build tag 6 belonged to a
 discarded, never-published candidate and is not reused.
-
-## Promotion criteria (all on real hardware; Qwen regression still open)
-
-T4 attention check PASS with compiler-reported shared memory at or below 65536; Gemma 3 1B TP=1 generation; TP=2 and PP=2 proofs for any
-claim about those modes; Qwen regression on the candidate. Promotion is an owner decision.

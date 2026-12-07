@@ -3,12 +3,12 @@
 1. Notebook settings: *Accelerator: GPU T4 × 2*, *Internet: ON*.
 2. One cell — this pins the wheel by URL **and SHA256** and uses PyPI as the only package index:
 ```bash
-!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 pip downloads the 38 MB wheel from the Hugging Face CDN, **refuses it if its SHA256 differs**, and installs 19 pinned dependencies from PyPI. Kaggle's PyTorch, Triton, transformers and every other pre‑installed package stay untouched. The current file name, size and hash are recorded in [RELEASE.json](RELEASE.json).
 3. Check: `python -c "import stokastisk; print(stokastisk.__version__, stokastisk.prohibited_report()['clean'])"` → `0.1.0 True`.
 
 ## Why not `--extra-index-url`?
-`pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/` also works (the index lists the same build‑5 file with the same SHA256), but `--extra-index-url` makes pip consider **PyPI as well as the extra index** and pick the best match. If someone later published a different project named `stokastisk` on PyPI, pip could install that instead. The name is unregistered on PyPI today; the pinned command above removes the question. The index is kept as a convenience only.
+`pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/` also works (the index lists the same build‑7 file with the same SHA256), but `--extra-index-url` makes pip consider **PyPI as well as the extra index** and pick the best match. If someone later published a different project named `stokastisk` on PyPI, pip could install that instead. The name is unregistered on PyPI today; the pinned command above removes the question. The index is kept as a convenience only.
 
-Only build 5 is published; there is no older build to roll back to. To reinstall it cleanly use `--force-reinstall --no-deps` with the same pinned command. Uninstall: `pip uninstall stokastisk`. Acceptance testing (maintainers): [docs/KAGGLE_ACCEPTANCE.md](docs/KAGGLE_ACCEPTANCE.md).
+Only build 7 is published; there is no older build to roll back to. To reinstall it cleanly (also when an older build is already installed, because the version string is `0.1.0` for both) use `--force-reinstall --no-deps` with the same pinned command. Uninstall: `pip uninstall stokastisk`.

@@ -8,12 +8,12 @@ pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokast
 
 In a Kaggle cell write it as `!pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/`. pip fetches the wheel (SDK + vLLM 0.25.1 + CUDA binaries, 38 MB) through this package index from the Hugging Face CDN, **verifies its SHA256**, and installs 19 small pinned dependencies from PyPI next to Kaggle's own PyTorch 2.11.0+cu130 / Triton 3.6.0 — which it never touches. No dataset upload, no manual wheels. Prefer an install that cannot be redirected by another PyPI project? Use the SHA256‑pinned command (PyPI as the only index):
 ```bash
-!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+!python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
 | | |
 |---|---|
-| Project version | **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); current wheel build tag **5** (build 3, on which the Kaggle runs were made, is withdrawn — [RELEASE.md](RELEASE.md)) |
+| Project version | **0.1.0** (locked — [VERSION_POLICY.md](VERSION_POLICY.md)); current wheel build tag **7**, the only published build ([RELEASE.md](RELEASE.md)) |
 | Runtime | Python 3.13 · vLLM 0.25.1 · PyTorch 2.11.0+cu130 · Triton 3.6.0 · CUDA 13.0 · 2 × Tesla T4 |
 | Attention | `TRITON_ATTN` only — no FlashAttention / FlashInfer / FlashMLA code is shipped (requesting one raises `ProhibitedBackendError`) |
 | Structured output | xgrammar 0.2.3, pinned (never `auto`); every output validated against its schema |
@@ -76,15 +76,15 @@ If the server fails to start, `ServerStartupError` carries the exit code, the co
 bfloat16 · FlashAttention/FlashInfer/FlashMLA · native FP8/FP4 · L4/SM89 · **Mistral‑family models** (`check_model` refuses them) · OpenTelemetry exporters (conflict with Kaggle's protobuf 7) · calling `vllm.LLM` / `vllm serve` directly (it cannot select Flash, but bypasses the SDK's checks).
 
 ## Verification status
-Three separate classes of evidence — details in [RELEASE.md](RELEASE.md), [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md), raw artifacts in [evidence/kaggle/](evidence/kaggle/):
+Details in [RELEASE.md](RELEASE.md), [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md) and [docs/CANDIDATE_7RC1_EVIDENCE.md](docs/CANDIDATE_7RC1_EVIDENCE.md).
 
 | What | State |
 |---|---|
-| **Build 3 on Kaggle 2 × T4** — notebook 15 acceptance (2026‑11‑13): installer 32/32 · static 79/79 · engine 44/44 · parallel 23/23 · server 21/21 · summary 15/15 | **Kaggle‑tested** (acceptance wheel `b31588c9…`; the published build‑3 wheel differs only in `METADATA`/`RECORD`) |
-| **Build 3, end‑user notebooks 16, 18, 19** (Python 3.13.16, PyTorch 2.11.0+cu130, Triton 3.6.0): quickstart; Qwen2.5‑0.5B‑Instruct TP=1; Qwen2.5‑3B‑Instruct TP=2 and PP=2; Qwen2.5‑Coder‑7B‑Instruct TP=2 and PP=2 (FP16, `max_model_len` 2048, `TRITON_ATTN`; GPUs back to 14.46 of 14.56 GiB free after each engine) | **Kaggle‑tested** — only these exact models and modes; `stokastisk.check_model()` reports them |
-| **Build 5 (current)** — build 4 (compatibility‑reporting correction over build 3) plus one corrected error message; 2,579 of 2,582 members byte‑identical to build 4, including every vLLM file, every native binary and every dependency pin | **verified on CPU** (wheel audit, delta audit, reproducible build, tests). **Not itself run on Kaggle**; build 3's evidence is inherited, through build 4, for the unchanged inference/server code |
+| The tested equivalent of build 7: `0.1.0-7rc1`, which differs from build 7 only in the build tag and file manifest, ran on Kaggle 2 × T4 on 2026-12-06: Qwen2.5-0.5B and 3B in TP=1, TP=2/PP=1 and TP=1/PP=2, Qwen2.5-Coder-7B in TP=2/PP=1 and TP=1/PP=2 (FP16), and Gemma 3 1B IT (FP32) in all three layouts, with the OpenAI-compatible server, streaming, structured output (Qwen) and clean shutdown | **Kaggle-tested**, only those exact models and layouts |
+| **Build 7 (current)**: build 5 plus one attention source change for the T4; wheel audit, reproducible build, tests | **verified on CPU**. **Build 7's own bytes were not run on Kaggle.** |
+| Earlier acceptance of the stable line (build 3, notebooks 15, 16, 18, 19) | historical; archived in [evidence/kaggle/](evidence/kaggle/) |
 
-A checkpoint that is not in that list — even another Qwen2 model — is reported as `UNKNOWN_REQUIRES_EVIDENCE`. Details and limits: [docs/PRODUCTION_READINESS.md](docs/PRODUCTION_READINESS.md), [docs/KAGGLE_ACCEPTANCE.md](docs/KAGGLE_ACCEPTANCE.md).
+Gemma 3 needs `float32` (the T4 has no native bfloat16 and vLLM refuses float16 for it). The wheel's `stokastisk.check_model()` still reports only the build-3 runs, so it answers `UNKNOWN_REQUIRES_EVIDENCE` for Gemma 3 and other newer cases.
 
 ## Documentation
 Full user guide (Kaggle): **<https://stokastisk-ai.github.io/stokastisk/docs/>** — source in [docs/guide/](docs/guide/index.md): [getting started](docs/guide/getting-started.md) · [configuration](docs/guide/configuration.md) · [LLM engine](docs/guide/engine.md) · [structured output](docs/guide/structured-output.md) · [server](docs/guide/server.md) · [two GPUs](docs/guide/multi-gpu.md) · [diagnostics](docs/guide/diagnostics.md) · [errors](docs/guide/errors.md) · [advanced](docs/guide/advanced.md) · [troubleshooting](docs/guide/troubleshooting.md) · [API reference](docs/guide/api-reference.md).
@@ -93,7 +93,7 @@ Full user guide (Kaggle): **<https://stokastisk-ai.github.io/stokastisk/docs/>**
 `LLM` (`generate`, `chat`, `complete`, `generate_structured`, `close`) · `StokastiskConfig` · `ReplicaPool` · `serving.ServerProcess` · `discover_topology` · `recommend_parallelism` · `check_model`/`check_dtype`/`check_feature` · `validate_json_output` · `prohibited_report` · `LIMITS` · exceptions (`EngineClosedError`, `EngineTimeoutError`, `EngineCloseError`, `StructuredOutputError`, `ServerStartupError`, `ServerHTTPError`, `MissingDependencyError`, …).
 
 ## Repository
-`sdk/` the SDK · `scripts/release/` wheel builder, Flash‑free transform, lock resolver, index generator · `scripts/audit/` wheel audit, delta and evidence tools · `requirements/` hash‑pinned locks · `notebooks/` Kaggle user‑guide notebooks 18 and 19, plus the Enigma integration set generated in the Enigma repository (01 Kaggle platform + Firebase diagnostics, 02 build‑5 2×T4 validation that runs standalone, 03 Enigma Firebase integration with a live Playground connector, pinned to an exact Enigma connector commit; none rebuilds or patches the wheel) · `evidence/kaggle/` archived Kaggle reports and executed notebooks · `docs/guide/` user guide (built into the GitHub Pages site by `scripts/release/build_docs_site.py`) · `docs/` maintainer notes · `tests/`. Build from source: [BUILD.md](BUILD.md).
+`sdk/` the SDK · `scripts/release/` wheel builder, Flash‑free transform, lock resolver, index generator · `scripts/audit/` wheel audit, delta and evidence tools · `requirements/` hash‑pinned locks · `notebooks/` Kaggle user‑guide notebooks 18 and 19, plus the Enigma integration set generated in the Enigma repository (01 Kaggle platform + Firebase diagnostics, 02 build‑7 2×T4 validation that runs standalone, 03 Enigma Firebase integration with a live Playground connector, pinned to an exact Enigma connector commit; all install the published wheel) · `evidence/kaggle/` archived Kaggle reports and executed notebooks · `docs/guide/` user guide (built into the GitHub Pages site by `scripts/release/build_docs_site.py`) · `docs/` maintainer notes · `tests/`. Build from source: [BUILD.md](BUILD.md).
 
 ## License
 Apache‑2.0. vLLM is Apache‑2.0 © the vLLM project.

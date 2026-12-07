@@ -1,38 +1,51 @@
 {
- "schema": 1,
- "project_version": "0.1.0",
- "current_build": 5,
- "builds": {
-  "5": {
-   "filename": "stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
-   "size": 38057515,
-   "sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
-   "url": "https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
-   "role": "current (only published build)",
-   "changes_vs_build_4": "stokastisk/serving.py: the MissingDependencyError remedy text no longer names the removed bundle installer (string constants only, identical AST once strings are blanked); plus WHEEL (build tag) and RECORD. vLLM tree, native binaries, METADATA and every dependency pin byte-identical",
-   "executed_on_kaggle": false,
-   "kaggle_evidence": "inherited, through build 4, from the withdrawn build 3 for the unchanged implementation (see evidence/kaggle/evidence-manifest.json); not itself run on Kaggle"
-  }
- },
- "base_vllm_wheel": {
-  "filename": "vllm-0.25.1-cp38-abi3-linux_x86_64.whl",
-  "size": 38067501,
-  "sha256": "cc3bcafb6516791990ca302073ae153a08465d3df1e460d666e3ec09b4e98f5e",
-  "source": "https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0"
- },
- "pip_index": "https://stokastisk-ai.github.io/stokastisk/simple/",
- "withdrawn_builds": {
-  "3": {
-   "filename": "stokastisk-0.1.0-3-cp313-cp313-linux_x86_64.whl",
-   "sha256": "72039ca4044e48fdf5edca8051dcb48b42fe61a69e07715fa8803e029581fe12",
-   "status": "withdrawn by the owner; no longer a supported or documented install target",
-   "note": "the notebook 15 acceptance and notebooks 16, 18, 19 ran on this build; that evidence is kept in evidence/kaggle/"
+  "schema": 1,
+  "project_version": "0.1.0",
+  "current_build": 7,
+  "builds": {
+    "7": {
+      "filename": "stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
+      "size": 38057907,
+      "sha256": "2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4",
+      "url": "https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl",
+      "role": "current (only published build)",
+      "changes_vs_build_5": "vllm/v1/attention/ops/triton_unified_attention.py: SM75 shared-memory tile for global FP32 head-256 attention; plus WHEEL (build tag) and RECORD. Native binaries, METADATA and every dependency pin byte-identical",
+      "executed_on_kaggle": false,
+      "kaggle_evidence": "the candidate 0.1.0-7rc1 (sha256 b07bb7adaff26b7f4c5e9a72d78a03aa15acc19959cb1f432835fb8d6146fc1b), which differs from build 7 only in WHEEL and RECORD, ran on Kaggle 2xT4 on 2026-12-06 (docs/CANDIDATE_7RC1_EVIDENCE.md); these exact bytes were not run"
+    }
   },
-  "4": {
-   "filename": "stokastisk-0.1.0-4-cp313-cp313-linux_x86_64.whl",
-   "sha256": "052156d71adc6ad9966901565f86dbded9ff41c620c782db4ff377a1a2b4f62e",
-   "size": 38057512,
-   "status": "withdrawn (superseded by build 5, which differs only in one error-message string); no longer an install target"
+  "base_vllm_wheel": {
+    "filename": "vllm-0.25.1-cp38-abi3-linux_x86_64.whl",
+    "size": 38067501,
+    "sha256": "cc3bcafb6516791990ca302073ae153a08465d3df1e460d666e3ec09b4e98f5e",
+    "source": "https://github.com/stokastisk-ai/stokastisk/releases/tag/v0.1.0"
+  },
+  "pip_index": "https://stokastisk-ai.github.io/stokastisk/simple/",
+  "withdrawn_builds": {
+    "3": {
+      "filename": "stokastisk-0.1.0-3-cp313-cp313-linux_x86_64.whl",
+      "sha256": "72039ca4044e48fdf5edca8051dcb48b42fe61a69e07715fa8803e029581fe12",
+      "status": "withdrawn by the owner; no longer a supported or documented install target",
+      "note": "the notebook 15 acceptance and notebooks 16, 18, 19 ran on this build; that evidence is kept in evidence/kaggle/"
+    },
+    "4": {
+      "filename": "stokastisk-0.1.0-4-cp313-cp313-linux_x86_64.whl",
+      "sha256": "052156d71adc6ad9966901565f86dbded9ff41c620c782db4ff377a1a2b4f62e",
+      "size": 38057512,
+      "status": "withdrawn (superseded by build 5, which differs only in one error-message string); no longer an install target"
+    },
+    "5": {
+      "filename": "stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
+      "sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+      "size": 38057515,
+      "status": "withdrawn (superseded by build 7, which is derived from it); no longer an install target"
+    }
+  },
+  "base_build5_wheel": {
+    "filename": "stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
+    "size": 38057515,
+    "sha256": "fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e",
+    "url": "https://huggingface.co/waqasm86/stokastisk/resolve/0872ca879b16027910a7f5bb1d51f32932db02ce/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl",
+    "role": "build input of build 7 only; not an install target"
   }
- }
 }

@@ -11,11 +11,11 @@ This repository is the **CDN for the Stokastisk wheel** (SDK + bundled vLLM 0.25
 ```bash
 !pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/
 ```
-(outside a notebook: `pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/`). The index points pip at `wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl` in this repository (38 MB) with its SHA256, which pip verifies; 19 pinned dependencies come from PyPI. It never changes Kaggle's PyTorch 2.11.0+cu130 / Triton 3.6.0 or any other pre‑installed package.
+(outside a notebook: `pip install stokastisk --extra-index-url https://stokastisk-ai.github.io/stokastisk/simple/`). The index points pip at `wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl` in this repository (38 MB) with its SHA256, which pip verifies; 19 pinned dependencies come from PyPI. It never changes Kaggle's PyTorch 2.11.0+cu130 / Triton 3.6.0 or any other pre‑installed package.
 
 Hardened alternative — PyPI as the only index, wheel pinned by URL and SHA256 (immune to a same‑named PyPI project; trade‑off of `--extra-index-url` in the GitHub [INSTALL.md](https://github.com/stokastisk-ai/stokastisk/blob/main/INSTALL.md)):
 ```bash
-python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl#sha256=fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e"
+python -m pip install --index-url https://pypi.org/simple "stokastisk @ https://huggingface.co/waqasm86/stokastisk/resolve/main/wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl#sha256=2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4"
 ```
 
 ## Quick Kaggle example — a Python `main()` function
@@ -40,14 +40,15 @@ then run `!python main.py` (in a script keep engine code under the `__main__` gu
 ## File
 | File | Size | SHA256 | Role |
 |---|---|---|---|
-| `wheels/stokastisk-0.1.0-5-cp313-cp313-linux_x86_64.whl` | 38,057,515 B | `fe80d7c36fa78cf8a26feb1e00bb5f1f006ca45a027450353603976320ae0b3e` | **current** (build 5) |
+| `wheels/stokastisk-0.1.0-7-cp313-cp313-linux_x86_64.whl` | 38,057,907 B | `2c3b0af1c2e8d726f91cde9d2684b6732772bb20a23b938e3e259b0e3f1964f4` | **current** (build 7) |
 
-The wheel belongs to project version 0.1.0 (locked); its PEP 427 build tag is 5. Builds 3 and 4 have been withdrawn; build 3 is the one the Kaggle runs below were made on.
+The wheel belongs to project version 0.1.0 (locked); its PEP 427 build tag is 7. It is the only published build.
 
 ## Status — what was run where
-* **Build 3 on Kaggle 2 × T4:** notebook 15 acceptance (installer 32/32, static 79/79, engine 44/44, parallel 23/23, server 21/21, summary 15/15) on a wheel that differs from the published build‑3 file only in `METADATA`/`RECORD`; end‑user notebooks 16, 18, 19 ran the published install with Qwen2.5‑0.5B‑Instruct (TP=1), Qwen2.5‑3B‑Instruct (TP=2, PP=2) and Qwen2.5‑Coder‑7B‑Instruct (TP=2, PP=2), FP16, `TRITON_ATTN`.
-* **Build 5 (this install):** build 4's compatibility‑reporting correction (`stokastisk.compat`) plus one corrected error message in `stokastisk.serving`. 2,579 of its 2,582 files are byte‑identical to build 4 — every vLLM file, every CUDA binary, every dependency pin; build 4 in turn differed from build 3 only in the compatibility reporting. Verified on CPU; **not itself executed on Kaggle**, so build 3's evidence is inherited for the unchanged code.
-* `stokastisk.check_model(model_id)` tells you whether *your* model id was among those runs; any other checkpoint, even of the same architecture, is `UNKNOWN_REQUIRES_EVIDENCE`.
+* **Tested equivalent:** `0.1.0-7rc1`, which differs from build 7 only in the build tag and file manifest, ran on Kaggle 2 × T4 on 2026-12-06: Qwen2.5-0.5B and 3B in TP=1, TP=2/PP=1 and TP=1/PP=2, Qwen2.5-Coder-7B in TP=2/PP=1 and TP=1/PP=2 (FP16), and Gemma 3 1B IT (FP32) in all three layouts, with the OpenAI-compatible server, streaming, structured output (Qwen) and clean shutdown.
+* **Build 7 (this install):** build 5 plus one change to `vllm/v1/attention/ops/triton_unified_attention.py` so that global FP32 attention with head size 256 fits the T4's 64 KiB shared memory (needed for Gemma 3). No CUDA binary was rebuilt. **Build 7's own bytes were not run on Kaggle.**
+* Gemma 3 requires `dtype="float32"` and accepting its licence on Hugging Face.
+* `stokastisk.check_model(model_id)` reports only the earlier build-3 runs; newer evidence is in the GitHub repository.
 * Unsupported: bfloat16, Flash*, FP8/FP4, L4/SM89, Mistral‑family models, OpenTelemetry exporters, SageMaker endpoints.
 
 ## License
